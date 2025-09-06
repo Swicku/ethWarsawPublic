@@ -8,6 +8,7 @@ export const UserData = () => {
 
     if (!user) return <div>User not logged in</div>
 
+    console.log(wallet);
 
     return (
         <>
