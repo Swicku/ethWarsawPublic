@@ -5,7 +5,7 @@ import "./globals.css";
 import {QueryClientProvider, ThemeProvider, WagmiProvider} from "@/lib/common/client/components";
 import {Navigation, NavigationItem} from "@/components/ui/Navigation";
 import {CivicAuthProvider} from "@civic/auth-web3/nextjs";
-import {mainnet} from "wagmi/chains";
+import {sepolia} from "wagmi/chains";
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -70,7 +70,7 @@ export default function RootLayout({
         >
             <QueryClientProvider>
                 <WagmiProvider>
-                    <CivicAuthProvider initialChain={mainnet}>
+                    <CivicAuthProvider initialChain={sepolia}>
                         <div className="min-h-screen">
                             <Navigation items={navigationItems} className="container mx-auto p-4"/>
                             <main className="container mx-auto p-4">
