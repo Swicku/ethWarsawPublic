@@ -1,22 +1,24 @@
-import { network } from "hardhat";
+import hre from "hardhat";
+import TokenFactoryModule from "../ignition/modules/TokenFactory.js";
+import TokenFaucetModule from "../ignition/modules/TokenFaucet.js";
 
-const { ethers } = await network.connect({
-  network: "hardhatOp",
-  chainType: "op",
+async function main() {
+  const connection = await hre.network.connect({
+    network: "hardhatMainnetConnection",
+    chainType: "l1",
+  });
+
+  console.log("Deploying...");
+
+  const factoryContract = await connection.ignition.deploy(TokenFactoryModule);
+  const faucetContract = await connection.ignition.deploy(TokenFaucetModule);
+
+  const { tokenFactory } = deployed; // Error: 'deployed' is not defined
+
+  console.log("TokenFactory deployed at:", await tokenFactory.getAddress());
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
 });
-
-console.log("Sending transaction using the OP chain type");
-
-const [sender] = await ethers.getSigners();
-
-console.log("Sending 1 wei from", sender.address, "to itself");
-
-console.log("Sending L2 transaction");
-const tx = await sender.sendTransaction({
-  to: sender.address,
-  value: 1n,
-});
-
-await tx.wait();
-
-console.log("Transaction sent successfully");

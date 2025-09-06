@@ -1,3 +1,5 @@
 {
-  "CounterModule#Counter": "0x73511669fd4dE447feD18BB79bAFeAC93aB7F31f"
+  "CounterModule#Counter": "0x73511669fd4dE447feD18BB79bAFeAC93aB7F31f",
+  "TokenFactoryModule#TokenFactory": "0x73511669fd4dE447feD18BB79bAFeAC93aB7F31f",
+  "TokenFaucetModule#TokenFaucet": "0xC469e7aE4aD962c30c7111dc580B4adbc7E914DD"
 }

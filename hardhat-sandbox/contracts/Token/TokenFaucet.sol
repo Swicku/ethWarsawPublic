@@ -2,6 +2,7 @@
 pragma solidity 0.8.25;
 
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
 import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 import "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol";
@@ -9,7 +10,8 @@ import "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol";
 /// @title Multi-token ERC20 Faucet
 /// @notice Dispenses multiple ERC20 tokens from a single faucet contract
 /// @dev Supports owner-configured tokens, deposits of supported tokens, and token requests with cooldown
-contract MultiTokenFaucet is Ownable, ReentrancyGuard {
+contract TokenFaucet is Ownable, ReentrancyGuard {
+    using SafeERC20 for IERC20;
     /// @notice Structure to store token configuration
     struct TokenInfo {
         uint dripAmount;   // Amount of tokens to dispense per request
@@ -73,10 +75,8 @@ contract MultiTokenFaucet is Ownable, ReentrancyGuard {
         require(isTokenSupported(token), "Token not supported");
         require(amount >= tokenData[token].dripAmount * 10, "Deposit too small");
         require(amount > 0, "Amount must be greater than 0");
-        require(
-            IERC20(token).transferFrom(msg.sender, address(this), amount),
-            "Deposit failed"
-        );
+        
+        IERC20(token).safeTransferFrom(msg.sender, address(this), amount);
         emit TokenDeposited(token, msg.sender, amount);
     }
 
@@ -100,8 +100,7 @@ contract MultiTokenFaucet is Ownable, ReentrancyGuard {
 
         lastRequest[token][msg.sender] = block.timestamp;
 
-        bool success = IERC20(token).transfer(msg.sender, info.dripAmount);
-        require(success, "Transfer failed");
+        IERC20(token).safeTransfer(msg.sender, info.dripAmount);
 
         emit TokensRequested(msg.sender, token, info.dripAmount);
     }

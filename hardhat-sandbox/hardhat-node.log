@@ -1,0 +1,383 @@
+nohup: ignoring input
+[dotenv@17.2.2] injecting env (2) from .env -- tip: ⚙️  suppress all logs with { quiet: true }
+Started HTTP and WebSocket JSON-RPC server at http://127.0.0.1:8545/
+
+Accounts
+========
+
+WARNING: Funds sent on live network to accounts with publicly known private keys WILL BE LOST.
+
+Account #0:  0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266 (10000 ETH)
+Private Key: 0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
+
+Account #1:  0x70997970c51812dc3a010c7d01b50e0d17dc79c8 (10000 ETH)
+Private Key: 0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d
+
+Account #2:  0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc (10000 ETH)
+Private Key: 0x5de4111afa1a4b94908f83103eb1f1706367c2e68ca870fc3fb9a804cdab365a
+
+Account #3:  0x90f79bf6eb2c4f870365e785982e1f101e93b906 (10000 ETH)
+Private Key: 0x7c852118294e51e653712a81e05800f419141751be58f605c371e15141b007a6
+
+Account #4:  0x15d34aaf54267db7d7c367839aaf71a00a2c6a65 (10000 ETH)
+Private Key: 0x47e179ec197488593b187f80a00eb0da91f1b9d0b13f8733639f19c30a34926a
+
+Account #5:  0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc (10000 ETH)
+Private Key: 0x8b3a350cf5c34c9194ca85829a2df0ec3153be0318b5e2d3348e872092edffba
+
+Account #6:  0x976ea74026e726554db657fa54763abd0c3a0aa9 (10000 ETH)
+Private Key: 0x92db14e403b83dfe3df233f83dfa3a0d7096f21ca9b0d6d6b8d88b2b4ec1564e
+
+Account #7:  0x14dc79964da2c08b23698b3d3cc7ca32193d9955 (10000 ETH)
+Private Key: 0x4bbbf85ce3377467afe5d46f804f221813b2bb87f24d81f60f1fcdbf7cbf4356
+
+Account #8:  0x23618e81e3f5cdf7f54c3d65f7fbc0abf5b21e8f (10000 ETH)
+Private Key: 0xdbda1821b80551c9d65939329250298aa3472ba22feea921c0cf5d620ea67b97
+
+Account #9:  0xa0ee7a142d267c1f36714e4a8f75612f20a79720 (10000 ETH)
+Private Key: 0x2a871d0798f97d79848a013d4936a73bf4cc922c825d33c1cf7073dff6d409c6
+
+Account #10: 0xbcd4042de499d14e55001ccbb24a551f3b954096 (10000 ETH)
+Private Key: 0xf214f2b2cd398c806f84e317254e0f0b801d0643303237d97a22a48e01628897
+
+Account #11: 0x71be63f3384f5fb98995898a86b02fb2426c5788 (10000 ETH)
+Private Key: 0x701b615bbdfb9de65240bc28bd21bbc0d996645a3dd57e7b12bc2bdf6f192c82
+
+Account #12: 0xfabb0ac9d68b0b445fb7357272ff202c5651694a (10000 ETH)
+Private Key: 0xa267530f49f8280200edf313ee7af6b827f2a8bce2897751d06a843f644967b1
+
+Account #13: 0x1cbd3b2770909d4e10f157cabc84c7264073c9ec (10000 ETH)
+Private Key: 0x47c99abed3324a2707c28affff1267e45918ec8c3f20b8aa892e8b065d2942dd
+
+Account #14: 0xdf3e18d64bc6a983f673ab319ccae4f1a57c7097 (10000 ETH)
+Private Key: 0xc526ee95bf44d8fc405a158bb884d9d1238d99f0612e9f33d006bb0789009aaa
+
+Account #15: 0xcd3b766ccdd6ae721141f452c550ca635964ce71 (10000 ETH)
+Private Key: 0x8166f546bab6da521a8369cab06c5d2b9e46670292d85c875ee9ec20e84ffb61
+
+Account #16: 0x2546bcd3c84621e976d8185a91a922ae77ecec30 (10000 ETH)
+Private Key: 0xea6c44ac03bff858b476bba40716402b03e41b8e97e276d1baec7c37d42484a0
+
+Account #17: 0xbda5747bfd65f08deb54cb465eb87d40e51b197e (10000 ETH)
+Private Key: 0x689af8efa8c651a91ad287602527f3af2fe9f6501a7ac4b061667b5a93e037fd
+
+Account #18: 0xdd2fd4581271e230360230f9337d5c0430bf44c0 (10000 ETH)
+Private Key: 0xde9be858da4a475276426320d5e9262ecfc3ba460bfac56360bfa6c4c28b4ee0
+
+Account #19: 0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199 (10000 ETH)
+Private Key: 0xdf57089febbacf7ba0bc227dafbffa9fc08a93fdc68e1e42411a14efcf23656e
+
+WARNING: Funds sent on live network to accounts with publicly known private keys WILL BE LOST.
+
+[32meth_chainId[0m
+[32mhardhat_getAutomine[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  WARNING: Calling an account which is not a contract
+  From: 0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  To:   0x73511669fd4de447fed18bb79bafeac93ab7f31f
+
+[32meth_call[0m
+  WARNING: Calling an account which is not a contract
+  From: 0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  To:   0x73511669fd4de447fed18bb79bafeac93ab7f31f
+
+[32meth_call[0m
+  WARNING: Calling an account which is not a contract
+  From: 0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  To:   0x73511669fd4de447fed18bb79bafeac93ab7f31f
+
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_getBlockByNumber[0m
+[32meth_feeHistory[0m
+[32meth_maxPriorityFeePerGas[0m
+[32meth_getTransactionCount[0m
+[32meth_chainId[0m
+[32meth_sendRawTransaction[0m
+  Transaction: 0x3f4a43a37ed5a67b2e1dbc14de3997bbcc07eda79d4d2e8b1b9f97409c3034fd
+  From:        0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  To:          0x73511669fd4de447fed18bb79bafeac93ab7f31f
+  Value:       0 ETH
+  Gas used:    23530 of 23530
+  Block #1:    0x0b109cc923839db44f11e217f97355dcd661cb41f287a407d2fe06bd0b7d43e6
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_call[0m
+  WARNING: Calling an account which is not a contract
+  From:        0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  To:          0x73511669fd4de447fed18bb79bafeac93ab7f31f
+
+[32meth_accounts[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_getBlockByNumber[0m
+[32meth_feeHistory[0m
+[32meth_getTransactionCount[0m
+[32meth_chainId[0m
+[32meth_sendRawTransaction[0m
+  Contract deployment: TokenFactory
+  Contract address:    0xb581c9264f59bf0289fa76d61b2d0746dce3c30d
+  Transaction:         0x78ae2d861a2f8525246707035ece1aee21055194cc770a6e60faa31a66f234e4
+  From:                0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  Value:               0 ETH
+  Gas used:            2614469 of 2614469
+  Block #2:            0x153c179a9cf0d8cd2b7944704924a38ba1a95b859bf2be91eeaa3dc33267ea4e
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_call[0m
+  Contract call:       TokenFactory#getTokenCount
+  From:                0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  To:                  0xb581c9264f59bf0289fa76d61b2d0746dce3c30d
+
+[32meth_call[0m
+  Contract call:       TokenFactory#getAllOwners
+  From:                0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  To:                  0xb581c9264f59bf0289fa76d61b2d0746dce3c30d
+
+[32meth_call[0m
+  Contract call:       TokenFactory#getTokens
+  From:                0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  To:                  0xb581c9264f59bf0289fa76d61b2d0746dce3c30d
+
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_feeHistory[0m
+[32meth_getTransactionCount[0m
+[32meth_sendRawTransaction[0m
+  Contract call:       TokenFactory#createToken
+  Transaction:         0x32c3226ae03c6d61b21d3ad667bbd5060ab948e091f08d2afef190e1b843a7ab
+  From:                0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  To:                  0xb581c9264f59bf0289fa76d61b2d0746dce3c30d
+  Value:               0 ETH
+  Gas used:            1021218 of 1045153
+  Block #3:            0xe99a5762625f20f87472820e2293a2b30bedc7f4a1f7beb7d0b8e0ae8523d5d9
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_call[0m
+  Contract call:       TokenFactory#getTokens
+  From:                0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  To:                  0xb581c9264f59bf0289fa76d61b2d0746dce3c30d
+
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_getBlockByNumber[0m
+[32meth_feeHistory[0m
+[32meth_getTransactionCount[0m
+[32meth_chainId[0m
+[32meth_sendRawTransaction[0m
+  Contract deployment: TokenFactory
+  Contract address:    0x43ca3d2c94be00692d207c6a1e60d8b325c6f12f
+  Transaction:         0x76d8f7c7cfed7d458daf5bddc8be2e03b6f4a01c0988f6b2d9d89d52267b2ea1
+  From:                0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  Value:               0 ETH
+  Gas used:            2614469 of 2614469
+  Block #4:            0x4b5177b6e7f5fd2b930b5976fc9f61d32d9bf0764df272b930485daa0380e113
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_feeHistory[0m
+[32meth_getTransactionCount[0m
+[32meth_sendRawTransaction[0m
+  Contract call:       TokenFactory#createToken
+  Transaction:         0x799db20ca72700e0db9a769c704de2c17a6185cd3cd7a0f8eeeeaaaf34408c22
+  From:                0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  To:                  0x43ca3d2c94be00692d207c6a1e60d8b325c6f12f
+  Value:               0 ETH
+  Gas used:            1021242 of 1045177
+  Block #5:            0x1185454e6ddc37cc10fdaaa0379d02a716d92b15957a054c381aa7a54b39d455
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_feeHistory[0m
+[32meth_getTransactionCount[0m
+[32meth_sendRawTransaction[0m
+  Contract call:       TokenFactory#createToken
+  Transaction:         0xe37b6504313980fba5c5eff72fa6039cb80fb39944f500c0cb9838051a311cb9
+  From:                0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  To:                  0x43ca3d2c94be00692d207c6a1e60d8b325c6f12f
+  Value:               0 ETH
+  Gas used:            939186 of 959364
+  Block #6:            0x7bccaa15349389f7ef1baf321eca543cb8b081a0adfd085e2ff9e4dbd3371623
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_feeHistory[0m
+[32meth_getTransactionCount[0m
+[32meth_sendRawTransaction[0m
+  Contract call:       TokenFactory#createToken
+  Transaction:         0xc530a0d52ce9203a3d5736be0c59dbc51231b9d9d3ce410a912c4226180d890c
+  From:                0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  To:                  0x43ca3d2c94be00692d207c6a1e60d8b325c6f12f
+  Value:               0 ETH
+  Gas used:            939198 of 959376
+  Block #7:            0x479215bb354fa1bb78b1ba503fb8dbfdb0ae14793dac226db12e5359a918ae0e
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_call[0m
+  Contract call:       TokenFactory#getTokens
+  From:                0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  To:                  0x43ca3d2c94be00692d207c6a1e60d8b325c6f12f
+
+[32meth_call[0m
+  Contract call:       TokenFactory#getAllOwners
+  From:                0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  To:                  0x43ca3d2c94be00692d207c6a1e60d8b325c6f12f
+
+[32meth_chainId[0m
+[32mhardhat_getAutomine[0m
+[32meth_chainId[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_feeHistory[0m
+[32meth_getTransactionCount[0m
+[32meth_sendRawTransaction[0m
+  Transaction:         0x40fc5bf6bcbca433d5c9f4b10203a121d6dd913cfe9fc0aeb3727ff8087b1fbc
+  From:                0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  To:                  0xc469e7ae4ad962c30c7111dc580b4adbc7e914dd
+  Value:               0 ETH
+  Gas used:            22990 of 22990
+  Block #8:            0xfb3db07064fa6289f9732b41a3ce403403a38119edfcbe5b2f27ba7adb9a565f
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_feeHistory[0m
+[32meth_getTransactionCount[0m
+[32meth_sendRawTransaction[0m
+  Contract call:       BusinessToken#approve
+  Transaction:         0x2742a5c0ba5de474185cde89639a26ff787c0caafe0793ae2d253642e792b4c1
+  From:                0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  To:                  0x3bb142aa43991650165c6fd072e34e597fb422fa
+  Value:               0 ETH
+  Gas used:            46954 of 46954
+  Block #9:            0x25fcb56077c66030ba085b4129afb6164ffbda17b50bf4c1475b96b6fdfdf531
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_feeHistory[0m
+[32meth_getTransactionCount[0m
+[32meth_sendRawTransaction[0m
+  Transaction:         0x0884c7582fcfb15bf03a97bcd6ebf58f067ec07058a904871f3a013a5a49b212
+  From:                0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  To:                  0xc469e7ae4ad962c30c7111dc580b4adbc7e914dd
+  Value:               0 ETH
+  Gas used:            22640 of 22640
+  Block #10:           0x63a1198d4bba0872c1af427846cb65463f79a0604084acb79da9dc91f1bac246
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_call[0m
+  Contract call:       BusinessToken#balanceOf
+  From:                0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  To:                  0x3bb142aa43991650165c6fd072e34e597fb422fa
+
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_feeHistory[0m
+[32meth_getTransactionCount[0m
+[32meth_sendRawTransaction[0m
+  Transaction:         0x2370cb0295ee03ede301c1cae7ae2db5ecf2d56eb9e6c392838ba77ccf482ca8
+  From:                0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  To:                  0xc469e7ae4ad962c30c7111dc580b4adbc7e914dd
+  Value:               0 ETH
+  Gas used:            22990 of 22990
+  Block #11:           0x8bbfdcaecd51fee91e1dfe4db4f35782a7f7cd2c8290587caff829f6a016385d
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_feeHistory[0m
+[32meth_getTransactionCount[0m
+[32meth_sendRawTransaction[0m
+  Contract call:       BusinessToken#approve
+  Transaction:         0xe0b5af8558aabcb885a0d62e503cdf2c30953befd03901f9526bdd7980552e40
+  From:                0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  To:                  0x41f117ff906b41e33efa6d2a96078b7470388b16
+  Value:               0 ETH
+  Gas used:            46954 of 46954
+  Block #12:           0xbe30ceaede9cbaf72347328d9817f4690b5afb373ccdfd0bbddcc60c0805b287
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_feeHistory[0m
+[32meth_getTransactionCount[0m
+[32meth_sendRawTransaction[0m
+  Transaction:         0x340d4c7e5f2fb3adf25b29f0dbb588f4009418c0c1c9e9128d9eb64a1c1f122f
+  From:                0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  To:                  0xc469e7ae4ad962c30c7111dc580b4adbc7e914dd
+  Value:               0 ETH
+  Gas used:            22640 of 22640
+  Block #13:           0x5ff0375078827f15fc416814daa4cf3c2e34911ff015a84b2e8e50ae4ed408bd
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_call[0m
+  Contract call:       BusinessToken#balanceOf
+  From:                0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  To:                  0x41f117ff906b41e33efa6d2a96078b7470388b16
+
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_feeHistory[0m
+[32meth_getTransactionCount[0m
+[32meth_sendRawTransaction[0m
+  Transaction:         0xfae6481408f7555488dcc7cf674b2d5a696a134e036d14d2e6a9d20ca8bdb5a8
+  From:                0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  To:                  0xc469e7ae4ad962c30c7111dc580b4adbc7e914dd
+  Value:               0 ETH
+  Gas used:            22990 of 22990
+  Block #14:           0x8fa70c9d1000cd0c9e8058a4c69a9bb97efc730d01dd26df1e9dceb9621452c2
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_feeHistory[0m
+[32meth_getTransactionCount[0m
+[32meth_sendRawTransaction[0m
+  Contract call:       BusinessToken#approve
+  Transaction:         0xf56f6c62a8d1bbf85817cf3c05c96f56cb9863dab9751197a98cf0cceaeb6a93
+  From:                0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  To:                  0xbfa3880b2c6c901be00b452b39e461f2c39dad34
+  Value:               0 ETH
+  Gas used:            46954 of 46954
+  Block #15:           0xe9cda1167f3029a13575bc8ab8e1dd894d9cb86d28ba9fb320d06b243e591831
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_feeHistory[0m
+[32meth_getTransactionCount[0m
+[32meth_sendRawTransaction[0m
+  Transaction:         0x87cc31fb95125ceb34723f1934aa19ddfaa1ed7a063507c173ca0ddbc360d8de
+  From:                0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  To:                  0xc469e7ae4ad962c30c7111dc580b4adbc7e914dd
+  Value:               0 ETH
+  Gas used:            22640 of 22640
+  Block #16:           0x478e61e492e253f00f1ae779adfebf496d07ee555148e8273b34012e0bf34f9e
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_call[0m
+  Contract call:       BusinessToken#balanceOf
+  From:                0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199
+  To:                  0xbfa3880b2c6c901be00b452b39e461f2c39dad34
+
