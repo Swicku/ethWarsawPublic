@@ -7,35 +7,22 @@ import "@openzeppelin/contracts/access/Ownable.sol";
 import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 import "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol";
 
-/// @title Multi-token ERC20 Faucet
-/// @notice Dispenses multiple ERC20 tokens from a single faucet contract
-/// @dev Supports owner-configured tokens, deposits of supported tokens, and token requests with cooldown
 contract TokenFaucet is Ownable, ReentrancyGuard {
     using SafeERC20 for IERC20;
-    /// @notice Structure to store token configuration
     struct TokenInfo {
-        uint dripAmount;   // Amount of tokens to dispense per request
-        uint cooldown;     // Seconds between requests for a user
+        uint dripAmount;
+        uint cooldown;
     }
 
-    /// @notice Mapping of token address to its configuration
     mapping(address => TokenInfo) public tokenData;
-    /// @notice Mapping of token address to user address to last request timestamp
     mapping(address => mapping(address => uint)) public lastRequest;
 
-    /// @notice Emitted when tokens are successfully requested
-    event TokensRequested(address indexed user, address indexed token, uint amount);
-    /// @notice Emitted when tokens are deposited into the faucet
-    event TokenDeposited(address indexed token, address indexed depositor, uint amount);
-    /// @notice Emitted when the faucet's balance for a token is low
-    event LowBalance(address indexed token, uint balance);
+    event TokensRequested(address user, address indexed token, uint amount);
+    event TokenDeposited(address token, address indexed depositor, uint amount);
+    event LowBalance(address token, uint balance);
 
     constructor() Ownable(msg.sender) {}
 
-    /// @notice Add or update a token in the faucet
-    /// @param token The ERC20 token address
-    /// @param dripAmount The amount of tokens to dispense per request
-    /// @param cooldownSeconds The cooldown period between requests
     function setToken(
         address token,
         uint dripAmount,
@@ -53,24 +40,14 @@ contract TokenFaucet is Ownable, ReentrancyGuard {
         });
     }
 
-    /// @notice Check if a token is supported by the faucet
-    /// @param token The ERC20 token address
-    /// @return True if the token is supported, false otherwise
     function isTokenSupported(address token) public view returns (bool) {
         return tokenData[token].dripAmount > 0;
     }
 
-    /// @notice Check the faucet's balance for a token
-    /// @param token The ERC20 token address
-    /// @return The faucet's balance of the token
     function getFaucetBalance(address token) external view returns (uint) {
         return IERC20(token).balanceOf(address(this));
     }
 
-    /// @notice Deposit tokens into the faucet
-    /// @param token The ERC20 token address
-    /// @param amount The amount of tokens to deposit
-    /// @dev Caller must approve the faucet to spend the tokens
     function depositTokens(address token, uint amount) public {
         require(isTokenSupported(token), "Token not supported");
         require(amount >= tokenData[token].dripAmount * 10, "Deposit too small");
@@ -80,9 +57,6 @@ contract TokenFaucet is Ownable, ReentrancyGuard {
         emit TokenDeposited(token, msg.sender, amount);
     }
 
-    /// @notice Request tokens from the faucet
-    /// @param token The ERC20 token address
-    /// @dev Reverts if token is not supported, cooldown is active, or faucet is empty
     function requestTokens(address token) external nonReentrant {
         TokenInfo memory info = tokenData[token];
         require(info.dripAmount > 0, "Token not supported");
@@ -93,7 +67,6 @@ contract TokenFaucet is Ownable, ReentrancyGuard {
         uint balance = IERC20(token).balanceOf(address(this));
         require(balance >= info.dripAmount, "Faucet empty");
 
-        // Emit LowBalance event if balance is low after this request
         if (balance - info.dripAmount < info.dripAmount * 10) {
             emit LowBalance(token, balance - info.dripAmount);
         }

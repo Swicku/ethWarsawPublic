@@ -30,19 +30,19 @@ const navigationItems: NavigationItem[] = [
         title: "Earn",
         items: [
             {
-                title: "Web Development",
-                href: "/products/web",
-                description: "Build modern web applications",
+                title: "Borrow % Lending",
+                href: routes.borrowLending,
+                description: "Borrow and lending possibilities",
             },
             {
-                title: "Mobile Apps",
-                href: "/products/mobile",
+                title: "Liquidity provision",
+                href: "/#",
                 description: "Create native mobile experiences",
             },
             {
-                title: "Design Services",
-                href: "/products/design",
-                description: "Professional UI/UX design",
+                title: "Other Strategies",
+                href: "/#",
+                description: "Coming soon...",
             },
         ],
     },
