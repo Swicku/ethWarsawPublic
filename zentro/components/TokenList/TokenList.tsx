@@ -9,6 +9,8 @@ import {useUser} from "@civic/auth-web3/react"
 import {Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle} from '@/components/ui/Card'
 import {Button} from '@/components/ui/Button'
 import {useTokenFaucet} from '@/lib/hooks/useTokenFaucet'
+import {Loader2, CheckCircle, XCircle} from 'lucide-react'
+import {useEffect, useState} from 'react'
 
 const NETWORK_TOKENS = {
     11155111: [
@@ -75,8 +77,9 @@ interface TokenItemProps {
 const TokenItem = ({token}: TokenItemProps) => {
     const userContext = useUser()
     const {requestTokens, isPending, isSuccess, error} = useTokenFaucet()
-    console.log(error)
-    
+    const [transactionStatus, setTransactionStatus] = useState<'idle' | 'pending' | 'success' | 'error'>('idle')
+    const [statusMessage, setStatusMessage] = useState<string>('')
+
     const address = userHasWallet(userContext) ? userContext.ethereum.address : null
     const balance = useBalance({
         address,
@@ -84,20 +87,52 @@ const TokenItem = ({token}: TokenItemProps) => {
         query: {enabled: !!address}
     })
 
+    useEffect(() => {
+        let timeoutId: NodeJS.Timeout | null = null
+
+        if (isPending) {
+            setTransactionStatus('pending')
+            setStatusMessage('Processing transaction...')
+        } else if (isSuccess) {
+            setTransactionStatus('success')
+            setStatusMessage('Tokens received successfully!')
+            balance.refetch()
+            timeoutId = setTimeout(() => {
+                setTransactionStatus('idle')
+                setStatusMessage('')
+            }, 3000)
+        } else if (error) {
+            setTransactionStatus('error')
+            setStatusMessage('Transaction failed. Please try again.')
+            timeoutId = setTimeout(() => {
+                setTransactionStatus('idle')
+                setStatusMessage('')
+            }, 5000)
+        }
+
+        return () => {
+            if (timeoutId) {
+                clearTimeout(timeoutId)
+            }
+        }
+    }, [isPending, isSuccess, error, balance.refetch])
+
     const formatTokenBalance = (balance: UseBalanceReturnType, decimals: number, symbol: string) => {
         if (!balance?.data) return "0"
         return `${formatUnits(balance.data.value, decimals)} ${symbol}`
     }
 
     const handleFaucetRequest = async () => {
+        if (transactionStatus === 'pending') return
+
         try {
+            setTransactionStatus('pending')
+            setStatusMessage('Initiating transaction...')
             await requestTokens(token.address)
-            if (isSuccess) {
-                console.log(`Successfully requested ${token.symbol} tokens!`)
-            }
         } catch (err) {
             console.error('Faucet request failed:', err)
-            console.error(`Failed to request ${token.symbol} tokens`)
+            setTransactionStatus('error')
+            setStatusMessage('Failed to initiate transaction.')
         }
     }
 
@@ -111,9 +146,18 @@ const TokenItem = ({token}: TokenItemProps) => {
                 <div className="space-y-2">
                     <div>
                         <p className="text-sm font-medium text-muted-foreground">Balance:</p>
-                        <p className="text-lg font-semibold">
-                            {formatTokenBalance(balance, token.decimals, token.symbol)}
-                        </p>
+                        <div className="flex items-center gap-2">
+                            <p className="text-lg font-semibold">
+                                {balance.isRefetching ? (
+                                    <span className="flex items-center gap-2">
+                                        <Loader2 className="h-4 w-4 animate-spin"/>
+                                        Updating...
+                                    </span>
+                                ) : (
+                                    formatTokenBalance(balance, token.decimals, token.symbol)
+                                )}
+                            </p>
+                        </div>
                     </div>
                     <div>
                         <p className="text-sm font-medium text-muted-foreground">Contract Address:</p>
@@ -121,16 +165,37 @@ const TokenItem = ({token}: TokenItemProps) => {
                             {token.address}
                         </p>
                     </div>
+
+                    {transactionStatus !== 'idle' && statusMessage && (
+                        <div className={`flex items-center gap-2 p-2 rounded-md text-sm ${
+                            transactionStatus === 'success' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300' :
+                                transactionStatus === 'error' ? 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300' :
+                                    'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300'
+                        }`}>
+                            {transactionStatus === 'pending' && <Loader2 className="h-4 w-4 animate-spin"/>}
+                            {transactionStatus === 'success' && <CheckCircle className="h-4 w-4"/>}
+                            {transactionStatus === 'error' && <XCircle className="h-4 w-4"/>}
+                            <span>{statusMessage}</span>
+                        </div>
+                    )}
                 </div>
             </CardContent>
             <CardFooter justify="end">
                 <Button
                     onClick={handleFaucetRequest}
-                    disabled={isPending || !address}
+                    disabled={transactionStatus === 'pending' || !address}
                     variant="default"
                     size="default"
+                    className="min-w-[100px]"
                 >
-                    {isPending ? 'Requesting...' : 'Faucet'}
+                    {transactionStatus === 'pending' ? (
+                        <span className="flex items-center gap-2">
+                            <Loader2 className="h-4 w-4 animate-spin"/>
+                            Requesting...
+                        </span>
+                    ) : (
+                        'Faucet'
+                    )}
                 </Button>
             </CardFooter>
         </Card>
@@ -143,7 +208,7 @@ export const TokenList = () => {
     const chainId = useChainId()
 
     const currentNetworkTokens = NETWORK_TOKENS[chainId as keyof typeof NETWORK_TOKENS] || []
-    
+
     if (!userContext.user) {
         return (
             <div className="text-center p-6">
