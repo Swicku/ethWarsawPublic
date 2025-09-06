@@ -9,32 +9,6 @@ import type {UseBalanceReturnType} from "wagmi";
 import {mainnet, sepolia} from "wagmi/chains";
 
 const NETWORK_TOKENS = {
-    [mainnet.id]: [
-        {
-            address: '0xA0b86a33E6441D78cc2C9f16C0FCb5fA6A94C38d' as const,
-            symbol: 'USDC',
-            decimals: 6,
-            name: 'USD Coin'
-        },
-        {
-            address: '0xdAC17F958D2ee523a2206206994597C13D831ec7' as const,
-            symbol: 'USDT',
-            decimals: 6,
-            name: 'Tether USD'
-        },
-        {
-            address: '0x6B175474E89094C44Da98b954EedeAC495271d0F' as const,
-            symbol: 'DAI',
-            decimals: 18,
-            name: 'Dai Stablecoin'
-        },
-        {
-            address: '0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599' as const,
-            symbol: 'WBTC',
-            decimals: 8,
-            name: 'Wrapped Bitcoin'
-        }
-    ],
     [sepolia.id]: [
         {
             address: '0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984' as const,

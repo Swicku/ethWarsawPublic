@@ -6,6 +6,7 @@ import {QueryClientProvider, ThemeProvider, WagmiProvider} from "@/lib/common/cl
 import {Navigation, NavigationItem} from "@/components/ui/Navigation";
 import {CivicAuthProvider} from "@civic/auth-web3/nextjs";
 import {sepolia} from "wagmi/chains";
+import {routes} from "@/routes";
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -20,7 +21,7 @@ const geistMono = Geist_Mono({
 const navigationItems: NavigationItem[] = [
     {
         title: "Portfolio",
-        href: "/",
+        href: routes.portfolio,
     },
     {
         title: 'Analytics'
