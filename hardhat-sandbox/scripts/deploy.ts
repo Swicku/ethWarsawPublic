@@ -10,35 +10,40 @@ async function main() {
     console.log("Deploying contracts...");
     const factory = await ethers.deployContract("TokenFactory");
     await factory.waitForDeployment();
-    
+    console.log("Factory deployed...");
     const faucet = await ethers.deployContract("TokenFaucet");
     await faucet.waitForDeployment();
-
+    console.log("Faucet deployed...");
     const lendingPool = await ethers.deployContract("LendingPool");
     await lendingPool.waitForDeployment();
-
-    // Resolve deployer signer
+    console.log("Lending pool deployed...");
     const [owner] = await ethers.getSigners();
 
-    // Create tokens
     const txBNVDA = await factory.createToken("Business NVIDIA", "BNVDA");
     await txBNVDA.wait();
+    console.log("Token BNVDA...");
     const txBTSLA = await factory.createToken("Business Tesla", "BTSLA");
     await txBTSLA.wait();
+    console.log("Token BTSLA...");
     const txBMSTR = await factory.createToken("Business MicroStrategy", "BMSTR");
     await txBMSTR.wait();
+    console.log("Token BMSTR...");
     const txBCOIN = await factory.createToken("Business Coinbase", "BCOIN");
     await txBCOIN.wait();
+    console.log("Token BCOIN...");
     const txBCSPX = await factory.createToken("Business S&P 500", "BCSPX");
     await txBCSPX.wait();
+    console.log("Token BCSPX...");
     const txBMSFT = await factory.createToken("Business Microsoft", "BMSFT");
     await txBMSFT.wait();
+    console.log("Token BMSFT...");
     const txBGOOGL = await factory.createToken("Business Google", "BGOOGL");
     await txBGOOGL.wait();
+    console.log("Token BGOOGL...");
     const txBGME = await factory.createToken("Business GameStop", "BGME");
     await txBGME.wait();
+    console.log("Token BGME...");
 
-    // Retrieve the created token addresses (after tokens are created)
     const created = await factory.getTokens(owner.address);
 
     const factoryAddress = await factory.getAddress();
@@ -49,7 +54,6 @@ async function main() {
     console.log(`MultiTokenFaucet deployed to: ${faucetAddress}`);
     console.log(`LendingPool deployed to: ${lendingPoolAddress}`);
 
-// Optional: Add verification
     console.log(`Deployer: ${owner.address}`);
 
     if (!created || created.length !== 8) {
@@ -65,12 +69,10 @@ async function main() {
     console.log(`Business Google (BGOOGL) token address: ${bgoogleAddress}`);
     console.log(`Business GameStop (BGME) token address: ${bgmeAddress}`);
 
-    // Testing fragment: print all possible addresses that have created tokens
     console.log("\n=== Testing Fragment: All Possible Addresses ===");
 
-    // Configure faucet for all eight tokens
     const drip = 100n * 10n ** 18n;
-    const cooldown = 3600;
+    const cooldown = 900;
     const depositAmount = 5000n * 10n ** 18n; // 5,000 tokens per token type
 
     const tokens = [
@@ -87,15 +89,12 @@ async function main() {
     for (const tokenInfo of tokens) {
         console.log(`\nConfiguring faucet for ${tokenInfo.name} (${tokenInfo.symbol})...`);
 
-        // Attach BusinessToken instance
         const token = await ethers.getContractAt("BusinessToken", tokenInfo.address, owner);
 
-        // Configure faucet: set token with drip amount and cooldown
         const txSet = await faucet.setToken(tokenInfo.address, drip, cooldown);
         await txSet.wait();
         console.log(`Faucet configured for ${tokenInfo.symbol} with drip=${drip} and cooldown=${cooldown}s`);
 
-        // Approve and deposit tokens into the faucet (must be >= drip * 10 per contract requirement)
         const txApprove = await token.approve(faucetAddress, depositAmount);
         await txApprove.wait();
         const txDeposit = await faucet.depositTokens(tokenInfo.address, depositAmount);
@@ -106,15 +105,27 @@ async function main() {
         console.log(`Faucet balance for ${tokenInfo.symbol}: ${faucetBal.toString()} wei`);
     }
 
-    // Configure LendingPool markets for all tokens
     console.log("\n=== Configuring LendingPool Markets ===");
     
     const collateralFactor = 75n * 10n ** 16n; // 75% collateral factor
-    const initialPrice = 1n * 10n ** 18n; // $1 initial price for all tokens
     const reserveFactor = 10n * 10n ** 16n; // 10% reserve factor
+    
+    // Define realistic initial prices for each token (in wei, 18 decimals)
+    const tokenPrices: { [key: string]: bigint } = {
+        "BNVDA": 142n * 10n ** 18n,    // NVIDIA ~$142
+        "BTSLA": 248n * 10n ** 18n,    // Tesla ~$248  
+        "BMSTR": 380n * 10n ** 18n,    // MicroStrategy ~$380
+        "BCOIN": 195n * 10n ** 18n,    // Coinbase ~$195
+        "BCSPX": 485n * 10n ** 18n,    // S&P 500 ETF ~$485
+        "BMSFT": 420n * 10n ** 18n,    // Microsoft ~$420
+        "BGOOGL": 170n * 10n ** 18n,   // Google ~$170
+        "BGME": 25n * 10n ** 18n       // GameStop ~$25
+    };
     
     for (const tokenInfo of tokens) {
         console.log(`\nAdding market for ${tokenInfo.name} (${tokenInfo.symbol}) to LendingPool...`);
+        
+        const initialPrice = tokenPrices[tokenInfo.symbol] || 1n * 10n ** 18n; // fallback to $1
         
         const txAddMarket = await lendingPool.addMarket(
             tokenInfo.address,
