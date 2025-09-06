@@ -27,9 +27,6 @@ async function main() {
 
     // Retrieve the created token addresses (after tokens are created)
     const created = await factory.getTokens(owner.address);
-    const allOwners = await factory.getAllOwners();
-
-    console.log(allOwners);
 
     const factoryAddress = await factory.getAddress();
     const faucetAddress = await faucet.getAddress();
@@ -50,9 +47,6 @@ async function main() {
 
     // Testing fragment: print all possible addresses that have created tokens
     console.log("\n=== Testing Fragment: All Possible Addresses ===");
-    // const allOwners = await factory.getAllOwners();
-    console.log(`Total number of addresses that created tokens: ${allOwners.length}`);
-
 
     // Configure faucet for all three tokens
     const drip = 100n * 10n ** 18n;

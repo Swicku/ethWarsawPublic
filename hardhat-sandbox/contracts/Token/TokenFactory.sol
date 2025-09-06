@@ -11,12 +11,6 @@ contract TokenFactory is Ownable {
     /// @notice Mapping of owner address to their created token addresses
     mapping(address => address[]) public tokens;
     
-    /// @notice Array to track all addresses that have created tokens (for testing purposes)
-    address[] public allOwners;
-    
-    /// @notice Mapping to check if an owner is already tracked
-    mapping(address => bool) public isOwnerTracked;
-
     /// @notice Emitted when a new token is created
     event TokenCreated(address indexed businessOwner, address indexed token);
 
@@ -39,12 +33,6 @@ contract TokenFactory is Ownable {
         // Track the token
         tokens[owner()].push(address(newToken));
         
-        // Track the owner if not already tracked
-        if (!isOwnerTracked[owner()]) {
-            allOwners.push(owner());
-            isOwnerTracked[owner()] = true;
-        }
-
         emit TokenCreated(owner(), address(newToken));
     }
 
@@ -63,12 +51,6 @@ contract TokenFactory is Ownable {
         require(owner != address(0), "Invalid owner address");
         address[] memory userTokens = tokens[owner];
         return userTokens;
-    }
-
-    /// @notice Retrieves all addresses that have created tokens (for testing purposes)
-    /// @return Array of all owner addresses
-    function getAllOwners() external view returns (address[] memory) {
-        return allOwners;
     }
 
     /// @notice Retrieves details of a specific token created by an owner
