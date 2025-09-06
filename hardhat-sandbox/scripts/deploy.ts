@@ -21,12 +21,22 @@ async function main() {
     const [owner] = await ethers.getSigners();
 
     // Create tokens
-    const txTTH = await factory.createToken("Testherium", "TTH");
-    await txTTH.wait();
-    const txWWH = await factory.createToken("Warsawirium", "WWH");
-    await txWWH.wait();
-    const txHHH = await factory.createToken("Hackathirium", "HHH");
-    await txHHH.wait();
+    const txBNVDA = await factory.createToken("Business NVIDIA", "BNVDA");
+    await txBNVDA.wait();
+    const txBTSLA = await factory.createToken("Business Tesla", "BTSLA");
+    await txBTSLA.wait();
+    const txBMSTR = await factory.createToken("Business MicroStrategy", "BMSTR");
+    await txBMSTR.wait();
+    const txBCOIN = await factory.createToken("Business Coinbase", "BCOIN");
+    await txBCOIN.wait();
+    const txBCSPX = await factory.createToken("Business S&P 500", "BCSPX");
+    await txBCSPX.wait();
+    const txBMSFT = await factory.createToken("Business Microsoft", "BMSFT");
+    await txBMSFT.wait();
+    const txBGOOGL = await factory.createToken("Business Google", "BGOOGL");
+    await txBGOOGL.wait();
+    const txBGME = await factory.createToken("Business GameStop", "BGME");
+    await txBGME.wait();
 
     // Retrieve the created token addresses (after tokens are created)
     const created = await factory.getTokens(owner.address);
@@ -42,26 +52,36 @@ async function main() {
 // Optional: Add verification
     console.log(`Deployer: ${owner.address}`);
 
-    if (!created || created.length !== 3) {
-        throw new Error("Expected 3 tokens to be created by deployer");
+    if (!created || created.length !== 8) {
+        throw new Error("Expected 8 tokens to be created by deployer");
     }
-    const [tthAddress, wwhAddress, hhhAddress] = created;
-    console.log(`Testherium (TTH) token address: ${tthAddress}`);
-    console.log(`Warsawirium (WWH) token address: ${wwhAddress}`);
-    console.log(`Hackathirium (HHH) token address: ${hhhAddress}`);
+    const [bnvdaAddress, btslaAddress, bmstrAddress, bcoinAddress, bcspxAddress, bmsftAddress, bgoogleAddress, bgmeAddress] = created;
+    console.log(`Business NVIDIA (BNVDA) token address: ${bnvdaAddress}`);
+    console.log(`Business Tesla (BTSLA) token address: ${btslaAddress}`);
+    console.log(`Business MicroStrategy (BMSTR) token address: ${bmstrAddress}`);
+    console.log(`Business Coinbase (BCOIN) token address: ${bcoinAddress}`);
+    console.log(`Business S&P 500 (BCSPX) token address: ${bcspxAddress}`);
+    console.log(`Business Microsoft (BMSFT) token address: ${bmsftAddress}`);
+    console.log(`Business Google (BGOOGL) token address: ${bgoogleAddress}`);
+    console.log(`Business GameStop (BGME) token address: ${bgmeAddress}`);
 
     // Testing fragment: print all possible addresses that have created tokens
     console.log("\n=== Testing Fragment: All Possible Addresses ===");
 
-    // Configure faucet for all three tokens
+    // Configure faucet for all eight tokens
     const drip = 100n * 10n ** 18n;
     const cooldown = 3600;
     const depositAmount = 5000n * 10n ** 18n; // 5,000 tokens per token type
 
     const tokens = [
-        {address: tthAddress, name: "Testherium", symbol: "TTH"},
-        {address: wwhAddress, name: "Warsawirium", symbol: "WWH"},
-        {address: hhhAddress, name: "Hackathirium", symbol: "HHH"}
+        {address: bnvdaAddress, name: "Business NVIDIA", symbol: "BNVDA"},
+        {address: btslaAddress, name: "Business Tesla", symbol: "BTSLA"},
+        {address: bmstrAddress, name: "Business MicroStrategy", symbol: "BMSTR"},
+        {address: bcoinAddress, name: "Business Coinbase", symbol: "BCOIN"},
+        {address: bcspxAddress, name: "Business S&P 500", symbol: "BCSPX"},
+        {address: bmsftAddress, name: "Business Microsoft", symbol: "BMSFT"},
+        {address: bgoogleAddress, name: "Business Google", symbol: "BGOOGL"},
+        {address: bgmeAddress, name: "Business GameStop", symbol: "BGME"}
     ];
 
     for (const tokenInfo of tokens) {
@@ -113,9 +133,14 @@ async function main() {
     console.log(`TokenFaucet: ${faucetAddress}`);
     console.log(`LendingPool: ${lendingPoolAddress}`);
     console.log(`\nToken Addresses:`);
-    console.log(`TTH (Testherium): ${tokens[0].address}`);
-    console.log(`WWH (Warsawirium): ${tokens[1].address}`);
-    console.log(`HHH (Hackathirium): ${tokens[2].address}`);
+    console.log(`BNVDA (Business NVIDIA): ${tokens[0].address}`);
+    console.log(`BTSLA (Business Tesla): ${tokens[1].address}`);
+    console.log(`BMSTR (Business MicroStrategy): ${tokens[2].address}`);
+    console.log(`BCOIN (Business Coinbase): ${tokens[3].address}`);
+    console.log(`BCSPX (Business S&P 500): ${tokens[4].address}`);
+    console.log(`BMSFT (Business Microsoft): ${tokens[5].address}`);
+    console.log(`BGOOGL (Business Google): ${tokens[6].address}`);
+    console.log(`BGME (Business GameStop): ${tokens[7].address}`);
 }
 
 main().catch((e) => {
