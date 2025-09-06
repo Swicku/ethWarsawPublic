@@ -14,6 +14,9 @@ async function main() {
     const faucet = await ethers.deployContract("TokenFaucet");
     await faucet.waitForDeployment();
 
+    const lendingPool = await ethers.deployContract("LendingPool");
+    await lendingPool.waitForDeployment();
+
     // Resolve deployer signer
     const [owner] = await ethers.getSigners();
 
@@ -30,9 +33,11 @@ async function main() {
 
     const factoryAddress = await factory.getAddress();
     const faucetAddress = await faucet.getAddress();
+    const lendingPoolAddress = await lendingPool.getAddress();
 
     console.log(`TokenFactory deployed to: ${factoryAddress}`);
     console.log(`MultiTokenFaucet deployed to: ${faucetAddress}`);
+    console.log(`LendingPool deployed to: ${lendingPoolAddress}`);
 
 // Optional: Add verification
     console.log(`Deployer: ${owner.address}`);
@@ -80,6 +85,37 @@ async function main() {
         const faucetBal = await token.balanceOf(faucetAddress);
         console.log(`Faucet balance for ${tokenInfo.symbol}: ${faucetBal.toString()} wei`);
     }
+
+    // Configure LendingPool markets for all tokens
+    console.log("\n=== Configuring LendingPool Markets ===");
+    
+    const collateralFactor = 75n * 10n ** 16n; // 75% collateral factor
+    const initialPrice = 1n * 10n ** 18n; // $1 initial price for all tokens
+    const reserveFactor = 10n * 10n ** 16n; // 10% reserve factor
+    
+    for (const tokenInfo of tokens) {
+        console.log(`\nAdding market for ${tokenInfo.name} (${tokenInfo.symbol}) to LendingPool...`);
+        
+        const txAddMarket = await lendingPool.addMarket(
+            tokenInfo.address,
+            collateralFactor,
+            initialPrice,
+            reserveFactor
+        );
+        await txAddMarket.wait();
+        console.log(`Market added for ${tokenInfo.symbol} with collateral factor: ${collateralFactor}, price: ${initialPrice}, and reserve factor: ${reserveFactor}`);
+    }
+
+    console.log("\n=== Deployment Complete ===");
+    console.log("All contracts deployed and configured successfully!");
+    console.log(`\nContract Addresses:`);
+    console.log(`TokenFactory: ${factoryAddress}`);
+    console.log(`TokenFaucet: ${faucetAddress}`);
+    console.log(`LendingPool: ${lendingPoolAddress}`);
+    console.log(`\nToken Addresses:`);
+    console.log(`TTH (Testherium): ${tokens[0].address}`);
+    console.log(`WWH (Warsawirium): ${tokens[1].address}`);
+    console.log(`HHH (Hackathirium): ${tokens[2].address}`);
 }
 
 main().catch((e) => {
