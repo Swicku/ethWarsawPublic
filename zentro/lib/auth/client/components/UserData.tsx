@@ -125,13 +125,12 @@ export const UserData = () => {
                             <div style={{marginTop: '20px'}}>
                                 <h3>Token Balances:</h3>
 
-                                {/* Native ETH Balance */}
                                 <div style={{marginBottom: '10px'}}>
                                     <strong>Native Token:</strong>
                                     <p>ETH: {
                                         ethBalance?.data
                                             ? `${formatUnits(ethBalance.data.value, 18)} ${ethBalance.data.symbol}`
-                                            : <InlineLoader text="Loading..." size="xs" />
+                                            : <InlineLoader text="Loading..." size="xs"/>
                                     }</p>
                                 </div>
 

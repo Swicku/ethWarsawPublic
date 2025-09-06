@@ -10,7 +10,6 @@ export const useTokenBalances = () => {
     const address = userHasWallet(userContext) ? userContext.ethereum.address : null
     const currentNetworkTokens = NETWORK_TOKENS[chainId as keyof typeof NETWORK_TOKENS] || []
 
-    // Call useBalance hooks at top level for each token position
     const token1Balance = useBalance({
         address,
         token: currentNetworkTokens[0]?.address,
@@ -59,7 +58,6 @@ export const useTokenBalances = () => {
         query: { enabled: !!currentNetworkTokens[7] && !!address }
     })
 
-    // Combine tokens with their balances
     const tokenBalances: TokenBalance[] = [
         { token: currentNetworkTokens[0], balance: token1Balance },
         { token: currentNetworkTokens[1], balance: token2Balance },
@@ -75,7 +73,6 @@ export const useTokenBalances = () => {
     const hasError = tokenBalances.some(({balance}) => balance.error)
     const isRefetching = tokenBalances.some(({balance}) => balance.isRefetching)
 
-    // Helper function to refetch all balances
     const refetchAll = () => {
         tokenBalances.forEach(({balance}) => balance.refetch())
     }
