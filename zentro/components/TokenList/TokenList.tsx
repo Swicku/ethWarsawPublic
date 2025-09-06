@@ -9,7 +9,8 @@ import {useUser} from "@civic/auth-web3/react"
 import {Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle} from '@/components/ui/Card'
 import {Button} from '@/components/ui/Button'
 import {useTokenFaucet} from '@/lib/hooks/useTokenFaucet'
-import {Loader2, CheckCircle, XCircle} from 'lucide-react'
+import {CheckCircle, XCircle} from 'lucide-react'
+import {CenteredLoader, InlineLoader, Loader} from '@/components/ui/Loader'
 import {useEffect, useState} from 'react'
 
 const NETWORK_TOKENS = {
@@ -115,7 +116,7 @@ const TokenItem = ({token}: TokenItemProps) => {
                 clearTimeout(timeoutId)
             }
         }
-    }, [isPending, isSuccess, error, balance.refetch])
+    }, [isPending, isSuccess, error, balance])
 
     const formatTokenBalance = (balance: UseBalanceReturnType, decimals: number, symbol: string) => {
         if (!balance?.data) return "0"
@@ -149,10 +150,7 @@ const TokenItem = ({token}: TokenItemProps) => {
                         <div className="flex items-center gap-2">
                             <p className="text-lg font-semibold">
                                 {balance.isRefetching ? (
-                                    <span className="flex items-center gap-2">
-                                        <Loader2 className="h-4 w-4 animate-spin"/>
-                                        Updating...
-                                    </span>
+                                    <Loader size="sm" text="Updating..."/>
                                 ) : (
                                     formatTokenBalance(balance, token.decimals, token.symbol)
                                 )}
@@ -172,7 +170,7 @@ const TokenItem = ({token}: TokenItemProps) => {
                                 transactionStatus === 'error' ? 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300' :
                                     'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300'
                         }`}>
-                            {transactionStatus === 'pending' && <Loader2 className="h-4 w-4 animate-spin"/>}
+                            {transactionStatus === 'pending' && <Loader size="sm"/>}
                             {transactionStatus === 'success' && <CheckCircle className="h-4 w-4"/>}
                             {transactionStatus === 'error' && <XCircle className="h-4 w-4"/>}
                             <span>{statusMessage}</span>
@@ -189,10 +187,7 @@ const TokenItem = ({token}: TokenItemProps) => {
                     className="min-w-[100px]"
                 >
                     {transactionStatus === 'pending' ? (
-                        <span className="flex items-center gap-2">
-                            <Loader2 className="h-4 w-4 animate-spin"/>
-                            Requesting...
-                        </span>
+                        <Loader size="sm" text="Requesting..."/>
                     ) : (
                         'Faucet'
                     )}
@@ -212,7 +207,7 @@ export const TokenList = () => {
     if (!userContext.user) {
         return (
             <div className="text-center p-6">
-                <p className="text-muted-foreground">Please sign in to view tokens</p>
+                <CenteredLoader/>
             </div>
         )
     }

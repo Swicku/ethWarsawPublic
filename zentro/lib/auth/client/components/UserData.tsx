@@ -7,6 +7,7 @@ import {useUser} from "@civic/auth-web3/react";
 import {formatUnits} from "viem";
 import type {UseBalanceReturnType} from "wagmi";
 import {mainnet, sepolia} from "wagmi/chains";
+import {InlineLoader} from "@/components/ui/Loader";
 
 const NETWORK_TOKENS = {
     [sepolia.id]: [
@@ -130,7 +131,7 @@ export const UserData = () => {
                                     <p>ETH: {
                                         ethBalance?.data
                                             ? `${formatUnits(ethBalance.data.value, 18)} ${ethBalance.data.symbol}`
-                                            : "Loading..."
+                                            : <InlineLoader text="Loading..." size="xs" />
                                     }</p>
                                 </div>
 
