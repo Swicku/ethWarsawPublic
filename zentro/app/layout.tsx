@@ -73,7 +73,10 @@ export default function RootLayout({
                 <WagmiProvider>
                     <CivicAuthProvider initialChain={sepolia}>
                         <div className="min-h-screen">
-                            <Navigation items={navigationItems} className="container mx-auto p-4"/>
+                            <div
+                                className="sticky items-baseline top-0 z-50 w-full bg-transparent md:bg-background border-b border-border/40 pb-2">
+                                <Navigation items={navigationItems} className="container mx-auto p-4"/>
+                            </div>
                             <main className="container mx-auto p-4">
                                 {children}
                             </main>
