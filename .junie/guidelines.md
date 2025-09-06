@@ -1,160 +1,231 @@
-Project: hardhat-sandbox (Hardhat v3 + Ignition v3, Ethers v6, TypeScript ESM)
+# Zentro Development Guidelines
 
-This document captures project-specific build, test, and development details to speed up future work on this codebase.
+## Build/Configuration Instructions
 
-1) Build / Configuration
+### Project Stack
+- **Next.js 15.5.2** with **Turbopack** for faster builds and development
+- **React 19.1.0** with **TypeScript 5**
+- **TailwindCSS v4** with PostCSS configuration
+- **shadcn/ui** components with "new-york" style variant
+- **Radix UI** primitives for accessible components
 
-- Node.js and package manager
-  - Before running any node-related command ensure to do `nvm use 22`
-  - Hard requirement: Node.js >= 22.10 (Hardhat v3 requires Node 22+). Using Node 18/20 causes runtime errors such as TypeError: plugins.toReversed is not a function.
-  - Recommended: nvm to pin Node. Example: nvm use 22; nvm install 22 if needed.
-  - Use npm (or pnpm) in hardhat-sandbox directory.
+### Development Setup
+```bash
+# Install dependencies
+npm install
 
-- Install
-  - cd hardhat-sandbox
-  - npm ci
-  - If using pnpm: pnpm install
+# Start development server with Turbopack
+npm run dev
 
-- TypeScript and ESM
-  - package.json has "type": "module". Use ESM imports (import ... from "...") in scripts.
-  - tsconfig targets ES2022 with moduleResolution node16. Tests and scripts may rely on top-level await.
+# Build for production with Turbopack
+npm run build
 
-- Solidity compiler profiles
-  - hardhat.config.ts defines solidity.profiles with default and production (optimizer enabled, 200 runs).
-  - Select profile via HARDHAT_PROFILE environment variable when compiling.
-    - Example (optimized): HARDHAT_PROFILE=production npx hardhat compile
-    - Default: npx hardhat compile
+# Start production server
+npm start
 
-- Networks (hardhat.config.ts)
-  - EDR simulated networks (no external RPC needed):
-    - hardhatMainnet: chainType: "l1"; optional prefunded account via PRIVATE_KEY
-    - hardhatOp: chainType: "op"
-  - HTTP networks (env-driven):
-    - hardhatMainnetConnection: url from HARDHAT_MAINNET_CONNECTION; accounts: [PRIVATE_KEY]
-    - sepolia: url from SEPOLIA_RPC_URL; accounts: [SEPOLIA_PRIVATE_KEY]
-  - Env variables are loaded with dotenv. Create .env in hardhat-sandbox and set as needed:
-    - PRIVATE_KEY=0x...
-    - HARDHAT_MAINNET_CONNECTION=https://...
-    - SEPOLIA_RPC_URL=https://sepolia.infura.io/v3/<key> (or Alchemy, etc.)
-    - SEPOLIA_PRIVATE_KEY=0x...
+# Lint code
+npm run lint
+```
 
-- Compile
-  - npx hardhat compile
-  - Types will be generated under hardhat-sandbox/types via TypeChain (bundled in the toolbox).
+### Key Configuration Files
+- `next.config.ts`: Minimal Next.js configuration (uses defaults)
+- `tsconfig.json`: TypeScript config with `@/*` path alias pointing to project root
+- `components.json`: shadcn/ui configuration with path aliases for components, utils, ui, lib, and hooks
+- `postcss.config.mjs`: TailwindCSS PostCSS integration
+- `eslint.config.mjs`: ESLint configuration
 
-2) Testing
+### TailwindCSS v4 Specifics
+- CSS variables enabled for theming (`cssVariables: true`)
+- Base color: zinc
+- Global styles in `app/globals.css`
+- Custom animate utilities via `tw-animate-css`
 
-- Framework
-  - Tests are Mocha/Chai through Hardhat v3 with @nomicfoundation/hardhat-toolbox-mocha-ethers and ethers v6.
-  - Example test present: test/Counter.ts using the new v3 connection API and ethers v6 deployContract.
+## Testing Information
 
-- Node version requirement
-  - Tests require Node >= 22.10. Running tests on Node 18 fails (we reproduced this), with errors referencing missing Array.prototype.toReversed used by Hardhat 3 internals. Upgrade Node to proceed.
+### Framework: Playwright
+The project uses Playwright for end-to-end testing with the following scripts:
 
-- Running all tests
-  - cd hardhat-sandbox
-  - npx hardhat test
+```bash
+# Run tests headlessly
+npm test
 
-- Running a specific file / grep
-  - npx hardhat test test/Counter.ts
-  - npx hardhat test --grep "Increment"
+# Run tests with UI mode for debugging
+npm run test:ui
 
-- Adding new tests (TypeScript + ESM + Hardhat v3)
-  - Use the Hardhat v3 connection pattern and ethers v6. Minimal skeleton:
+# Run tests with browser visible (headed mode)
+npm run test:headed
+```
 
-    import { expect } from "chai";
-    import { network } from "hardhat";
+### Test Configuration
+- **No custom Playwright config**: Uses default settings
+- Tests located in `/tests` directory
+- Test files follow `*.spec.ts` pattern
 
-    const { ethers } = await network.connect();
+### Adding New Tests
+1. Create test files in `/tests` directory with `.spec.ts` extension
+2. Import Playwright test utilities: `import { test, expect } from '@playwright/test';`
+3. Follow existing patterns in `tests/example.spec.ts` and `tests/demo-test.spec.ts`
 
-    describe("MyContract", function () {
-      it("deploys", async function () {
-        const c = await ethers.deployContract("Counter");
-        expect(await c.x()).to.equal(0n);
-      });
-    });
+### Test Example Patterns
+```typescript
+import { test, expect } from '@playwright/test';
 
-  - Notes:
-    - Top-level await is allowed in ESM tests. Keep the connection acquisition (const { ethers } = await network.connect()) at module top.
-    - Use BigInt literals (e.g., 1n) with ethers v6 and chai bigint comparisons.
+test('component functionality', async ({ page }) => {
+  await page.goto('/');
+  
+  // Test page loads
+  await expect(page).toHaveTitle(/zentro/i);
+  
+  // Test component interactions
+  const button = page.getByRole('button', { name: 'Click me' });
+  await expect(button).toBeVisible();
+  await button.click();
+  
+  // Test styling classes
+  await expect(button).toHaveClass(/bg-primary/);
+});
 
-- Demo: run the existing Counter test
-  - npx hardhat test test/Counter.ts
-  - This deploys Counter and verifies events and state using ethers v6 provider/queryFilter.
+// Responsive design testing
+test('responsive behavior', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto('/');
+  // Test mobile behavior
+  
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  // Test desktop behavior
+});
+```
 
-- Writing integration-like tests that need a specific network
-  - For local EDR simulation with L1 semantics: use network.connect({ network: "hardhatMainnet", chainType: "l1" }) and then deploy/interact.
-  - For OP semantics: use network "hardhatOp" with chainType: "op".
-  - For Sepolia or your own RPC: set env vars and use network.connect({ network: "sepolia", chainType: "l1" }). Consider forking if needed (configure in hardhat.config.ts as required).
+## Code Style and Architecture
 
-3) Deployment (Ignition v3) and scripts
+### Component Architecture
+The project follows a **modular component structure** with clear separation of concerns:
 
-- Programmatic deployments (preferred in this repo)
-  - scripts/deploy.ts demonstrates Hardhat v3 + Ignition v3 programmatic API:
+```
+components/
+  ui/
+    Button/
+      Button.tsx          # Component implementation
+      Button.styles.ts    # Styling with class-variance-authority
+      index.ts           # Barrel export
+```
 
-    import hre from "hardhat";
-    import TokenFactoryModule from "../ignition/modules/TokenFactory.js";
-    import TokenFaucetModule from "../ignition/modules/TokenFaucet.js";
+### Component Patterns
 
-    async function main() {
-      const connection = await hre.network.connect();
-      const { factory } = await connection.ignition.deploy(TokenFactoryModule);
-      const { faucet } = await connection.ignition.deploy(TokenFaucetModule);
-      const factoryAddress = await factory.getAddress();
-      const faucetAddress = await faucet.getAddress();
-      console.log(`TokenFactory deployed to: ${factoryAddress}`);
-      console.log(`MultiTokenFaucet deployed to: ${faucetAddress}`);
-    }
+#### 1. Component Structure
+```typescript
+import * as React from "react"
+import { Slot } from "@radix-ui/react-slot"
+import { ButtonVariantProps, buttonVariants } from "./Button.styles"
+import { cn } from "@/lib/common/shared/utils"
 
-    main().catch(console.error);
+export const Button = ({
+  className,
+  variant,
+  size,
+  asChild = false,
+  ...props
+}: React.ComponentProps<"button"> & ButtonVariantProps & {
+  asChild?: boolean
+}) => {
+  const Comp = asChild ? Slot : "button"
+  return (
+    <Comp
+      className={cn(buttonVariants({ variant, size, className }))}
+      {...props}
+    />
+  )
+}
+```
 
-  - Run (choose a network or the default EDR):
-    - Default simulated: npx hardhat run scripts/deploy.ts
-    - Sepolia (requires env vars): npx hardhat run --network sepolia scripts/deploy.ts
+#### 2. Styling with class-variance-authority
+```typescript
+import { cva, type VariantProps } from 'class-variance-authority';
 
-- Ignition modules
-  - ignition/modules/TokenFactory.ts and TokenFaucet.ts define buildModule wrappers for contracts TokenFactory and TokenFaucet. These can also be used via the Ignition CLI if desired:
-    - npx hardhat ignition deploy ignition/modules/TokenFactory.ts --network sepolia
+export const buttonVariants = cva(
+  "base-classes-here",
+  {
+    variants: {
+      variant: {
+        default: "variant-classes",
+        destructive: "destructive-classes",
+        // ... more variants
+      },
+      size: {
+        default: "size-classes",
+        sm: "small-classes",
+        // ... more sizes
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default",
+    },
+  }
+)
 
-- Note on scripts/test/send-op-tx.ts
-  - This script currently references an undefined variable (const { tokenFactory } = deployed) and appears to be a WIP. Fix before use (capture the return of connection.ignition.deploy and destructure from that result), or avoid running it as-is.
+export type ButtonVariantProps = VariantProps<typeof buttonVariants>
+```
 
-4) Additional development information / conventions
+### Utility Functions
 
-- Solidity and libraries
-  - Solidity version 0.8.25. Production profile enables optimizer with 200 runs.
-  - OpenZeppelin contracts ^5.4 are available. Adhere to OZ 5.x upgrade notes (e.g., Ownable constructor changes).
+#### cn() Function
+Located in `lib/common/shared/utils/cn.ts`:
+```typescript
+import { clsx, type ClassValue } from "clsx"
+import { twMerge } from "tailwind-merge"
 
-- Ethers v6 specifics
-  - Use BigInt for numeric values (1n, 10n). Avoid mixing with Number.
-  - Contract deployment uses ethers.deployContract("Name", [args?]). getAddress() returns a promise.
-  - queryFilter in v6 takes (filter, fromBlock, toBlock), returns events with BigInt args.
+export const cn = (...inputs: ClassValue[]) => {
+  return twMerge(clsx(inputs))
+}
+```
 
-- Hardhat v3 connection API
-  - documentation url https://hardhat.org/ignition/docs/guides/creating-modules 
-  - Prefer acquiring the connection explicitly in tests/scripts: const connection = await hre.network.connect({ network: "...", chainType: "..." }).
-  - In tests you can also destructure tools at module top: const { ethers } = await network.connect();
+**Purpose**: Combines `clsx` for conditional classes with `tailwind-merge` for optimal TailwindCSS class deduplication and conflict resolution.
 
-- Types and TypeChain
-  - After compile, import types from hardhat-sandbox/types for strongly-typed contract factories and instances.
+### Directory Structure Conventions
 
-- Verification
-  - @nomicfoundation/hardhat-verify is installed. To verify on Etherscan-like explorers, set ETHERSCAN_API_KEY and use npx hardhat verify --network sepolia <address> [constructor args]. Ensure the build profile used for deployment matches the verification (optimizer settings).
+```
+lib/
+  common/
+    shared/
+      utils/          # Shared utilities (cn, etc.)
+    client/
+      components/     # Client-side components (ThemeProvider, ThemeToggle)
+```
 
-- Environment hygiene
-  - Keep private keys in .env; do not commit .env.
-  - When switching networks, verify env variables match the target network.
+### Key Dependencies and Their Usage
 
-- Known pitfalls
-  - Node < 22 will fail when running Hardhat v3 commands (toReversed not found). Always switch to Node 22+ before running compile/test/deploy.
-  - scripts/test/send-op-tx.ts is incomplete as noted above.
+- **@radix-ui/react-slot**: Polymorphic components via `asChild` prop
+- **@radix-ui/react-***: Accessible UI primitives (dialog, dropdown-menu, navigation-menu)
+- **class-variance-authority**: Type-safe component variants
+- **clsx + tailwind-merge**: Optimal class name handling
+- **next-themes**: Theme management system
+- **lucide-react**: Icon library (configured in components.json)
 
-Appendix: Quickstart
+### Theme System
+- Uses `next-themes` for dark/light mode
+- CSS variables for theming (enabled in components.json)
+- Theme components in `lib/common/client/components/`
 
-1) Ensure Node 22+ (nvm use 22)
-2) cd hardhat-sandbox && npm ci
-3) Create .env with required vars (if deploying to remote networks)
-4) Compile: npx hardhat compile (or HARDHAT_PROFILE=production npx hardhat compile)
-5) Run tests: npx hardhat test (or npx hardhat test test/Counter.ts)
-6) Deploy locally: npx hardhat run scripts/deploy.ts
-7) Deploy to Sepolia: npx hardhat run --network sepolia scripts/deploy.ts
+### Path Aliases (tsconfig.json)
+- `@/*`: Points to project root
+- Additional aliases in components.json:
+  - `@/components`: Components directory
+  - `@/lib`: Library directory  
+  - `@/components/ui`: UI components
+  - `@/hooks`: Custom hooks
+
+### Development Best Practices
+
+1. **Component Organization**: Each UI component gets its own directory with separate files for logic, styles, and exports
+2. **Styling**: Use class-variance-authority for variant-based styling with TailwindCSS
+3. **Accessibility**: Leverage Radix UI primitives for accessible components
+4. **Type Safety**: Full TypeScript integration with proper variant typing
+5. **Testing**: Write comprehensive Playwright tests covering functionality, styling, and responsiveness
+6. **Theme Support**: Design components with dark/light mode support using CSS variables
+
+### Debugging Notes
+- **Turbopack**: Faster builds but may have different behavior than Webpack in edge cases
+- **TailwindCSS v4**: Latest version may have breaking changes from v3
+- **React 19**: Bleeding edge - watch for compatibility issues with dependencies
+- **shadcn/ui**: Components are copied locally, not imported from npm package
