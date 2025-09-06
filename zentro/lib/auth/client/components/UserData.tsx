@@ -1,18 +1,39 @@
 'use client'
 
-import {useUser, useWallet} from "@civic/auth-web3/react";
+import {useAutoConnect} from "@civic/auth-web3/wagmi";
+import {useAccount, useBalance} from "wagmi";
+import {userHasWallet} from "@civic/auth-web3";
+import {useUser} from "@civic/auth-web3/react";
 
 export const UserData = () => {
-    const {user} = useUser();
-    const {wallet, address} = useWallet({type: 'ethereum'})
+    const userContext = useUser();
+    useAutoConnect();
 
-    if (!user) return <div>User not logged in</div>
+    const {address} = useAccount();
+    const balance = useBalance({address});
 
-    console.log(wallet);
-
+    console.log(balance.data)
     return (
         <>
-            <p>Wallet: {address}</p>
+            {userContext.user &&
+                <div>
+                    {!userHasWallet(userContext) &&
+                        <p>
+                            <button onClick={userContext.createWallet}>Create Wallet</button>
+                        </p>
+                    }
+                    {userHasWallet(userContext) &&
+                        <>
+                            <p>Wallet address: {userContext.ethereum.address}</p>
+                            <p>Balance: {
+                                balance?.data
+                                    ? `${(BigInt(balance.data.value) / BigInt(1e18)).toString()} ${balance.data.symbol}`
+                                    : "Loading..."
+                            }</p>
+                        </>
+                    }
+                </div>
+            }
         </>
     )
 }
