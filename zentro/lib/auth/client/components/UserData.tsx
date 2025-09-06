@@ -1,82 +1,102 @@
 'use client'
 
 import {useAutoConnect} from "@civic/auth-web3/wagmi";
-import {useAccount, useBalance} from "wagmi";
+import {useAccount, useBalance, useChainId} from "wagmi";
 import {userHasWallet} from "@civic/auth-web3";
 import {useUser} from "@civic/auth-web3/react";
 import {formatUnits} from "viem";
 import type {UseBalanceReturnType} from "wagmi";
+import {mainnet, sepolia} from "wagmi/chains";
 
-// Popular ERC-20 token addresses on Ethereum mainnet
-const DEFAULT_TOKENS = [
-    {
-        address: '0xA0b86a33E6441D78cc2C9f16C0FCB5fA6A94C38d' as const, // USDC
-        symbol: 'USDC',
-        decimals: 6,
-        name: 'USD Coin'
-    },
-    {
-        address: '0xdAC17F958D2ee523a2206206994597C13D831ec7' as const, // USDT
-        symbol: 'USDT',
-        decimals: 6,
-        name: 'Tether USD'
-    },
-    {
-        address: '0x6B175474E89094C44Da98b954EedeAC495271d0F' as const, // DAI
-        symbol: 'DAI',
-        decimals: 18,
-        name: 'Dai Stablecoin'
-    },
-    {
-        address: '0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599' as const, // WBTC
-        symbol: 'WBTC',
-        decimals: 8,
-        name: 'Wrapped Bitcoin'
-    }
-];
+const NETWORK_TOKENS = {
+    [mainnet.id]: [
+        {
+            address: '0xA0b86a33E6441D78cc2C9f16C0FCb5fA6A94C38d' as const,
+            symbol: 'USDC',
+            decimals: 6,
+            name: 'USD Coin'
+        },
+        {
+            address: '0xdAC17F958D2ee523a2206206994597C13D831ec7' as const,
+            symbol: 'USDT',
+            decimals: 6,
+            name: 'Tether USD'
+        },
+        {
+            address: '0x6B175474E89094C44Da98b954EedeAC495271d0F' as const,
+            symbol: 'DAI',
+            decimals: 18,
+            name: 'Dai Stablecoin'
+        },
+        {
+            address: '0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599' as const,
+            symbol: 'WBTC',
+            decimals: 8,
+            name: 'Wrapped Bitcoin'
+        }
+    ],
+    [sepolia.id]: [
+        {
+            address: '0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984' as const,
+            symbol: 'UNI',
+            decimals: 18,
+            name: 'Uniswap Token'
+        },
+        {
+            address: '0x779877A7B0D9E8603169DdbD7836e478b4624789' as const,
+            symbol: 'LINK',
+            decimals: 18,
+            name: 'ChainLink Token'
+        }
+    ]
+};
 
 export const UserData = () => {
     const userContext = useUser();
     useAutoConnect();
 
     const {address} = useAccount();
-    
-    // Get native ETH balance
+    const chainId = useChainId();
+
     const ethBalance = useBalance({address});
-    
-    // Get ERC-20 token balances
-    const usdcBalance = useBalance({
+
+    const currentNetworkTokens = NETWORK_TOKENS[chainId] || [];
+
+    const token1Balance = useBalance({
         address,
-        token: DEFAULT_TOKENS[0].address,
+        token: currentNetworkTokens[0]?.address,
+        query: {enabled: !!currentNetworkTokens[0]}
     });
-    
-    const usdtBalance = useBalance({
+
+    const token2Balance = useBalance({
         address,
-        token: DEFAULT_TOKENS[1].address,
+        token: currentNetworkTokens[1]?.address,
+        query: {enabled: !!currentNetworkTokens[1]}
     });
-    
-    const daiBalance = useBalance({
+
+    const token3Balance = useBalance({
         address,
-        token: DEFAULT_TOKENS[2].address,
+        token: currentNetworkTokens[2]?.address,
+        query: {enabled: !!currentNetworkTokens[2]}
     });
-    
-    const wbtcBalance = useBalance({
+
+    const token4Balance = useBalance({
         address,
-        token: DEFAULT_TOKENS[3].address,
+        token: currentNetworkTokens[3]?.address,
+        query: {enabled: !!currentNetworkTokens[3]}
     });
+
+    const tokenBalances = [
+        {token: currentNetworkTokens[0], balance: token1Balance},
+        {token: currentNetworkTokens[1], balance: token2Balance},
+        {token: currentNetworkTokens[2], balance: token3Balance},
+        {token: currentNetworkTokens[3], balance: token4Balance},
+    ].filter(item => item.token);
 
     const formatTokenBalance = (balance: UseBalanceReturnType, decimals: number, symbol: string) => {
         if (!balance?.data) return "0";
         return `${formatUnits(balance.data.value, decimals)} ${symbol}`;
     };
-
-    console.log('Balances:', {
-        eth: ethBalance.data,
-        usdc: usdcBalance.data,
-        usdt: usdtBalance.data,
-        dai: daiBalance.data,
-        wbtc: wbtcBalance.data
-    });
 
     return (
         <>
@@ -90,12 +110,12 @@ export const UserData = () => {
                     {userHasWallet(userContext) &&
                         <>
                             <p>Wallet address: {userContext.ethereum.address}</p>
-                            
-                            <div style={{ marginTop: '20px' }}>
+
+                            <div style={{marginTop: '20px'}}>
                                 <h3>Token Balances:</h3>
-                                
+
                                 {/* Native ETH Balance */}
-                                <div style={{ marginBottom: '10px' }}>
+                                <div style={{marginBottom: '10px'}}>
                                     <strong>Native Token:</strong>
                                     <p>ETH: {
                                         ethBalance?.data
@@ -103,31 +123,37 @@ export const UserData = () => {
                                             : "Loading..."
                                     }</p>
                                 </div>
-                                
-                                {/* ERC-20 Token Balances */}
+
                                 <div>
-                                    <strong>ERC-20 Tokens:</strong>
-                                    <div style={{ marginLeft: '20px' }}>
-                                        <p>USDC: {formatTokenBalance(usdcBalance, 6, 'USDC')}</p>
-                                        <p>USDT: {formatTokenBalance(usdtBalance, 6, 'USDT')}</p>
-                                        <p>DAI: {formatTokenBalance(daiBalance, 18, 'DAI')}</p>
-                                        <p>WBTC: {formatTokenBalance(wbtcBalance, 8, 'WBTC')}</p>
+                                    <strong>ERC-20 Tokens
+                                        ({chainId === mainnet.id ? 'Mainnet' : chainId === sepolia.id ? 'Sepolia' : `Chain ${chainId}`}):</strong>
+                                    <div style={{marginLeft: '20px'}}>
+                                        {currentNetworkTokens.length === 0 ? (
+                                            <p style={{color: '#666', fontStyle: 'italic'}}>
+                                                No tokens configured for this network
+                                            </p>
+                                        ) : (
+                                            tokenBalances.map(({token, balance}) => (
+                                                <p key={token.address}>
+                                                    {token.symbol}: {formatTokenBalance(balance, token.decimals, token.symbol)}
+                                                </p>
+                                            ))
+                                        )}
                                     </div>
                                 </div>
-                                
-                                {/* Loading states */}
-                                {(ethBalance.isLoading || usdcBalance.isLoading || usdtBalance.isLoading || 
-                                  daiBalance.isLoading || wbtcBalance.isLoading) && (
-                                    <p style={{ color: '#666', fontStyle: 'italic' }}>
+
+                                {(ethBalance.isLoading || tokenBalances.some(({balance}) => balance.isLoading)) && (
+                                    <p style={{color: '#666', fontStyle: 'italic'}}>
                                         Loading token balances...
                                     </p>
                                 )}
-                                
-                                {/* Error states */}
-                                {(ethBalance.error || usdcBalance.error || usdtBalance.error || 
-                                  daiBalance.error || wbtcBalance.error) && (
-                                    <p style={{ color: 'red' }}>
+
+                                {(ethBalance.error || tokenBalances.some(({balance}) => balance.error)) && (
+                                    <p style={{color: 'red'}}>
                                         Error loading some token balances
+                                        {chainId && !NETWORK_TOKENS[chainId] && (
+                                            <span> (Network {chainId} not fully supported)</span>
+                                        )}
                                     </p>
                                 )}
                             </div>
