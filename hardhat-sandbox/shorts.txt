@@ -1,0 +1,10 @@
+npx hardhat node --network hardhatMainnetConnection
+
+hardhatMainnetConnection
+
+npx hardhat run scripts/check-deployer.ts
+
+npx hardhat run scripts/incrementCounter.ts
+
+npx hardhat ignition deploy ./ignition/modules/Counter.ts --network hardhatMainnetConnection
+
