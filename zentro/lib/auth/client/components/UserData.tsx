@@ -122,10 +122,10 @@ export const UserData = () => {
                         <>
                             <p>Wallet address: {userContext.ethereum.address}</p>
 
-                            <div style={{marginTop: '20px'}}>
+                            <div className="mt-5">
                                 <h3>Token Balances:</h3>
 
-                                <div style={{marginBottom: '10px'}}>
+                                <div className="mb-2.5">
                                     <strong>Native Token:</strong>
                                     <p>ETH: {
                                         ethBalance?.data
@@ -137,9 +137,9 @@ export const UserData = () => {
                                 <div>
                                     <strong>ERC-20 Tokens
                                         ({chainId === mainnet.id ? 'Mainnet' : chainId === sepolia.id ? 'Sepolia' : `Chain ${chainId}`}):</strong>
-                                    <div style={{marginLeft: '20px'}}>
+                                    <div className="ml-5">
                                         {currentNetworkTokens.length === 0 ? (
-                                            <p style={{color: '#666', fontStyle: 'italic'}}>
+                                            <p className="text-gray-500 italic">
                                                 No tokens configured for this network
                                             </p>
                                         ) : (
@@ -153,13 +153,13 @@ export const UserData = () => {
                                 </div>
 
                                 {(ethBalance.isLoading || tokenBalances.some(({balance}) => balance.isLoading)) && (
-                                    <p style={{color: '#666', fontStyle: 'italic'}}>
+                                    <p className="text-gray-500 italic">
                                         Loading token balances...
                                     </p>
                                 )}
 
                                 {(ethBalance.error || tokenBalances.some(({balance}) => balance.error)) && (
-                                    <p style={{color: 'red'}}>
+                                    <p className="text-red-500">
                                         Error loading some token balances
                                         {chainId && !NETWORK_TOKENS[chainId] && (
                                             <span> (Network {chainId} not fully supported)</span>
