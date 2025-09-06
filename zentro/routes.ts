@@ -1,3 +1,4 @@
 export const routes = {
-    portfolio: '/portfolio'
+    portfolio: '/portfolio',
+    faucet: '/faucet'
 }
