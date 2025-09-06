@@ -4,6 +4,7 @@ pragma solidity 0.8.25;
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
 import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+import "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol";
 
 /// @title Multi-token ERC20 Faucet
 /// @notice Dispenses multiple ERC20 tokens from a single faucet contract
@@ -42,7 +43,7 @@ contract MultiTokenFaucet is Ownable, ReentrancyGuard {
         require(token.code.length > 0, "Token must be a contract");
         require(dripAmount > 0, "Drip amount must be greater than 0");
         require(cooldownSeconds > 0, "Cooldown must be greater than 0");
-        require(IERC20(token).decimals() <= 18, "Unsupported decimals");
+        require(IERC20Metadata(token).decimals() <= 18, "Unsupported decimals");
 
         tokenData[token] = TokenInfo({
             dripAmount: dripAmount,
@@ -68,7 +69,7 @@ contract MultiTokenFaucet is Ownable, ReentrancyGuard {
     /// @param token The ERC20 token address
     /// @param amount The amount of tokens to deposit
     /// @dev Caller must approve the faucet to spend the tokens
-    function depositTokens(address token, uint amount) external whenNotPaused {
+    function depositTokens(address token, uint amount) public {
         require(isTokenSupported(token), "Token not supported");
         require(amount >= tokenData[token].dripAmount * 10, "Deposit too small");
         require(amount > 0, "Amount must be greater than 0");
@@ -82,7 +83,7 @@ contract MultiTokenFaucet is Ownable, ReentrancyGuard {
     /// @notice Request tokens from the faucet
     /// @param token The ERC20 token address
     /// @dev Reverts if token is not supported, cooldown is active, or faucet is empty
-    function requestTokens(address token) external nonReentrant whenNotPaused {
+    function requestTokens(address token) external nonReentrant {
         TokenInfo memory info = tokenData[token];
         require(info.dripAmount > 0, "Token not supported");
 
