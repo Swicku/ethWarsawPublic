@@ -29,7 +29,23 @@ const config: HardhatUserConfig = {
       chainType: "l1",
       accounts: [
         {
-          privateKey: configVariable("PRIVATE_KEY"),
+          privateKey: configVariable("PRIVATE_KEY_1"),
+          balance: '200000000000000000000',
+        },
+        {
+          privateKey: configVariable("PRIVATE_KEY_2"),
+          balance: '200000000000000000000',
+        },
+        {
+          privateKey: configVariable("PRIVATE_KEY_3"),
+          balance: '200000000000000000000',
+        },
+        {
+          privateKey: configVariable("PRIVATE_KEY_4"),
+          balance: '200000000000000000000',
+        },
+        {
+          privateKey: configVariable("PRIVATE_KEY_5"),
           balance: '200000000000000000000',
         }
       ]
@@ -38,7 +54,13 @@ const config: HardhatUserConfig = {
       type: "http",
       chainType: "l1",
       url: configVariable("HARDHAT_MAINNET_CONNECTION"),
-      accounts: [configVariable("PRIVATE_KEY")],
+      accounts: [
+          configVariable("PRIVATE_KEY_1"),
+          configVariable("PRIVATE_KEY_2"),
+          configVariable("PRIVATE_KEY_3"),
+          configVariable("PRIVATE_KEY_4"),
+          configVariable("PRIVATE_KEY_5"),
+      ],
     },
     hardhatOp: {
       type: "edr-simulated",
