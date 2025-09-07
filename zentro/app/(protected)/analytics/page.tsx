@@ -45,7 +45,7 @@ const pricingPlans = [
     popular: true
   },
   {
-    name: "Enterprise",
+    name: "Pro",
     price: "$19",
     period: "month",
     description: "For institutions and advanced investors with custom needs",
@@ -58,8 +58,8 @@ const pricingPlans = [
       "Custom training & workshops",
       "White-label options"
     ],
-    buttonText: "Contact Sales",
-    buttonVariant: "outline" as const,
+    buttonText: "Choose Pro",
+    buttonVariant: "default" as const,
     popular: false
   }
 ]

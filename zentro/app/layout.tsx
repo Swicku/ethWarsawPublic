@@ -31,17 +31,12 @@ const navigationItems: NavigationItem[] = [
         title: "Earn",
         items: [
             {
-                title: "Borrow % Lending",
+                title: "Borrow & lending",
                 href: routes.borrowLending,
                 description: "Borrow and lending possibilities",
             },
             {
-                title: "Liquidity provision",
-                href: "/#",
-                description: "Create native mobile experiences",
-            },
-            {
-                title: "Other Strategies",
+                title: "Custom strategies",
                 href: "/#",
                 description: "Coming soon...",
             },
