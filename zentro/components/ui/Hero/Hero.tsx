@@ -34,24 +34,22 @@ export const Hero = () => {
                             </div>
 
                             <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-                                Tokenized Stocks
-                                <span className="text-primary"> Made Simple</span>
+                                Tokenized Stocks. Simplified. Amplified.
                             </h1>
 
                             <p className="mt-6 text-lg leading-8 text-muted-foreground max-w-2xl mx-auto">
-                                Access fractional ownership of top companies through blockchain technology.
-                                Trade tokenized stocks of NVIDIA, Tesla, Microsoft, and more with unprecedented
-                                flexibility.
+                                Access fractional ownership of leading companies directly on the blockchain.
+                                Manage your portfolio, track performance with advanced analytics, and unlock DeFi opportunities with tokenized stocks.
                             </p>
                         </div>
 
                         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
                             <Button size="lg" className="group">
-                                Start Trading
+                                Start now
                                 <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1"/>
                             </Button>
                             <Button variant="outline" size="lg">
-                                Learn More
+                                Explore features
                             </Button>
                         </div>
 
@@ -61,9 +59,8 @@ export const Hero = () => {
                                     <Shield className="h-6 w-6 text-primary"/>
                                 </div>
                                 <div>
-                                    <h3 className="font-semibold text-foreground">Secure Trading</h3>
-                                    <p className="text-sm text-muted-foreground">Blockchain-backed security for all
-                                        transactions</p>
+                                    <h3 className="font-semibold text-foreground">Secure & Compliant</h3>
+                                    <p className="text-sm text-muted-foreground">Backed by trusted issuers with transparent token minting and regulatory alignment.</p>
                                 </div>
                             </div>
 
@@ -72,9 +69,8 @@ export const Hero = () => {
                                     <Zap className="h-6 w-6 text-primary"/>
                                 </div>
                                 <div>
-                                    <h3 className="font-semibold text-foreground">Instant Settlement</h3>
-                                    <p className="text-sm text-muted-foreground">Trade 24/7 with immediate
-                                        settlement</p>
+                                    <h3 className="font-semibold text-foreground">Instant & Flexible</h3>
+                                    <p className="text-sm text-muted-foreground">Trade, stake, or borrow against tokenized stocks anytime with immediate settlement.</p>
                                 </div>
                             </div>
 
@@ -83,8 +79,8 @@ export const Hero = () => {
                                     <TrendingUp className="h-6 w-6 text-primary"/>
                                 </div>
                                 <div>
-                                    <h3 className="font-semibold text-foreground">Fractional Ownership</h3>
-                                    <p className="text-sm text-muted-foreground">Own portions of high-value stocks</p>
+                                    <h3 className="font-semibold text-foreground">Boost Your Returns</h3>
+                                    <p className="text-sm text-muted-foreground">Engage in DeFi opportunities like liquidity pools, staking, and yield strategies.</p>
                                 </div>
                             </div>
                         </div>

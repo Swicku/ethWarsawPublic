@@ -191,7 +191,7 @@ export default function PortfolioPage() {
                                 <div className="flex gap-2">
                                     <button
                                         className="flex-1 px-3 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 text-sm">
-                                        Trade Assets
+                                        Manage Assets
                                     </button>
                                     <button
                                         className="flex-1 px-3 py-2 border border-border rounded-md hover:bg-muted text-sm">
@@ -208,7 +208,7 @@ export default function PortfolioPage() {
                         <CardTitle>Portfolio Allocation</CardTitle>
                         <CardDescription>
                             {address
-                                ? "Investment distribution based on your current token balances"
+                                ? "Your current tokenized asset distribution"
                                 : "Connect wallet to view your portfolio allocation"
                             }
                         </CardDescription>

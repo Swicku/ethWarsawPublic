@@ -15,12 +15,12 @@ const pricingPlans = [
     name: "Basic",
     price: "$0",
     period: "month",
-    description: "Perfect for getting started with our platform",
+    description: "Perfect for getting started with tokenized stocks analytics",
     features: [
-      "Access to basic features",
+      "Access to portfolio overview",
       "Community support",
-      "5 projects included",
-      "Basic analytics",
+      "Basic performance tracking",
+      "Comparison with major indices",
       "Email support"
     ],
     buttonText: "Get Started",
@@ -30,15 +30,15 @@ const pricingPlans = [
   {
     name: "Advanced",
     price: "$9",
-    period: "month", 
-    description: "Best for growing businesses and teams",
+    period: "month (Most Popular)",
+    description: "Best for active investors looking for deeper insights",
     features: [
       "Everything in Basic",
       "Priority support",
-      "Unlimited projects",
-      "Advanced analytics",
-      "Team collaboration",
-      "API access"
+      "Advanced on-chain analytics",
+      "Yield opportunities explorer",
+      "Historical performance & custom alerts",
+      "API access for integrations"
     ],
     buttonText: "Choose Advanced",
     buttonVariant: "default" as const,
@@ -48,14 +48,14 @@ const pricingPlans = [
     name: "Enterprise",
     price: "$19",
     period: "month",
-    description: "For large organizations with custom needs", 
+    description: "For institutions and advanced investors with custom needs",
     features: [
       "Everything in Advanced",
       "Dedicated support",
-      "Custom integrations",
-      "Advanced security",
+      "Custom dashboards & reporting",
+      "Advanced risk analytics",
       "SLA guarantee",
-      "Custom training",
+      "Custom training & workshops",
       "White-label options"
     ],
     buttonText: "Contact Sales",
