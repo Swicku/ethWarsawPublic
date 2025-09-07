@@ -177,7 +177,7 @@ export default function PortfolioPage() {
                                         <div className="flex justify-between items-center mb-2">
                                             <div className="font-medium">🏆 Top Holding</div>
                                             <div className="text-sm text-muted-foreground">
-                                                {((portfolioStats.topAsset.value / parseFloat(portfolioStats.totalValue)) * 100).toFixed(1)}%
+                                                {((portfolioStats.topAsset.value / Number(portfolioStats.totalValue)) * 100).toFixed(1)}%
                                             </div>
                                         </div>
                                         <div className="flex justify-between">
@@ -261,7 +261,7 @@ export default function PortfolioPage() {
                                             value: item.value,
                                             color: item.fill
                                         }))}
-                                        totalValue={parseFloat(portfolioStats.totalValue)}
+                                        totalValue={Number(portfolioStats.totalValue)}
                                     />
                                 </div>
                             </div>
