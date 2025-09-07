@@ -79,25 +79,25 @@ export const useBorrowLendingData = () => {
                 
                 const contractPrice = priceResult?.result
                     ? parseFloat(formatUnits(priceResult.result as bigint, 18))
-                    : parseFloat((Math.random() * 500 + 50).toFixed(2)) // Fallback to mock
+                    : 0
 
                 const marketData = marketResult?.result as Market
                 const totalDeposits = marketData?.totalDeposits 
                     ? parseFloat(formatUnits(marketData.totalDeposits, 18))
-                    : parseFloat((Math.random() * 1000000 + 100000).toFixed(2))
+                    : 0
                 
                 const totalBorrows = marketData?.totalBorrows 
                     ? parseFloat(formatUnits(marketData.totalBorrows, 18))
-                    : parseFloat((Math.random() * 500000 + 50000).toFixed(2))
+                    : 0
 
                 const collateralFactor = marketData?.collateralFactor 
                     ? parseFloat(formatUnits(marketData.collateralFactor, 18))
-                    : parseFloat((Math.random() * 0.3 + 0.6).toFixed(2))
+                    : 0
 
                 const reserveFactor = marketData?.reserveFactor || BigInt(0)
 
-                let supplyAPY = 2 + Math.random() * 13 // Fallback
-                let borrowAPY = 5 + Math.random() * 8 // Fallback
+                let supplyAPY = 0 
+                let borrowAPY = 0
 
                 if (marketData?.totalDeposits && marketData?.totalBorrows) {
                     const utilizationRateWei = totalDeposits > 0 
