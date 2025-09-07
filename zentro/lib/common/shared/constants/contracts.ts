@@ -12,7 +12,7 @@ export type NetworkContracts = {
 
 export const getLendingPoolAddress = (chainId: number): string => {
     const contracts = NETWORK_CONTRACTS[chainId as keyof typeof NETWORK_CONTRACTS]
-    if (!contracts?.LENDING_POOL || contracts.LENDING_POOL === '0x') {
+    if (!contracts || !contracts.LENDING_POOL) {
         throw new Error(`LendingPool contract address not configured for network ${chainId}`)
     }
     return contracts.LENDING_POOL
