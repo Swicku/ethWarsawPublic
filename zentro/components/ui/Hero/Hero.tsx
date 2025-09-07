@@ -108,10 +108,18 @@ export const Hero = () => {
                                 <div
                                     className="flex flex-col items-center space-y-2 p-4 rounded-lg bg-card/50 backdrop-blur-sm border border-border/50 hover:bg-card/80 transition-colors">
                                     <div
-                                        className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
-                    <span className="text-sm font-bold text-primary">
-                      {token.symbol.replace('B', '')}
-                    </span>
+                                        className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center overflow-hidden">
+                                        {token.logo ? (
+                                            <img 
+                                                src={token.logo} 
+                                                alt={token.name} 
+                                                className="w-10 h-10 object-contain"
+                                            />
+                                        ) : (
+                                            <span className="text-sm font-bold text-primary">
+                                                {token.symbol.replace('B', '')}
+                                            </span>
+                                        )}
                                     </div>
                                     <div className="text-center">
                                         <p className="text-xs font-medium text-foreground">{token.name}</p>
