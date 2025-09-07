@@ -256,11 +256,15 @@ export default function PortfolioPage() {
                                 </div>
                                 <div className="flex-1 min-w-0">
                                     <PortfolioLegend
-                                        data={chartData.map(item => ({
-                                            name: item.name,
-                                            value: item.value,
-                                            color: item.fill
-                                        }))}
+                                        data={chartData.map(item => {
+                                            const token = tokenBalances.find(tb => tb.token.symbol === item.name)?.token
+                                            return {
+                                                name: item.name,
+                                                value: item.value,
+                                                color: item.fill,
+                                                logo: token?.logo
+                                            }
+                                        })}
                                         totalValue={Number(portfolioStats.totalValue)}
                                     />
                                 </div>

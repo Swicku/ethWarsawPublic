@@ -8,6 +8,7 @@ export interface PortfolioLegendData {
     value: number
     fill?: string
     color?: string
+    logo?: string
 }
 
 export interface PortfolioLegendProps {
@@ -43,12 +44,22 @@ export const PortfolioLegend = ({
                         className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-muted/50 transition-colors"
                     >
                         <div className="flex items-center gap-3 flex-1 min-w-0">
-                            <div
-                                className="h-3 w-3 rounded-full shrink-0"
-                                style={{
-                                    backgroundColor: item.color || item.fill || `hsl(${index * 60}, 70%, 50%)`
-                                }}
-                            />
+                            <div className="flex items-center justify-center h-6 w-6 rounded-full shrink-0 bg-muted/50 overflow-hidden">
+                                {item.logo ? (
+                                    <img 
+                                        src={item.logo} 
+                                        alt={item.name} 
+                                        className="w-4 h-4 object-contain"
+                                    />
+                                ) : (
+                                    <div
+                                        className="h-3 w-3 rounded-full"
+                                        style={{
+                                            backgroundColor: item.color || item.fill || `hsl(${index * 60}, 70%, 50%)`
+                                        }}
+                                    />
+                                )}
+                            </div>
                             <div className="flex-1 min-w-0">
                                 <div className="text-sm font-medium truncate">
                                     {item.name}

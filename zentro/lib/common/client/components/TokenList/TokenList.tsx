@@ -20,6 +20,7 @@ interface TokenItemProps {
         symbol: string
         decimals: number
         name: string
+        logo?: string
     }
 }
 
@@ -87,7 +88,16 @@ const TokenItem = ({token}: TokenItemProps) => {
 
     return (
         <Card variant="elevated" size="default">
-            <CardHeader>
+            <CardHeader className="relative">
+                {token.logo && (
+                    <div className="absolute top-4 right-4 w-8 h-8 rounded-full overflow-hidden bg-muted/50 flex items-center justify-center">
+                        <img 
+                            src={token.logo} 
+                            alt={token.name} 
+                            className="w-6 h-6 object-contain"
+                        />
+                    </div>
+                )}
                 <CardTitle size="lg">{token.name}</CardTitle>
                 <CardDescription>{token.symbol}</CardDescription>
             </CardHeader>

@@ -24,7 +24,8 @@ const navigationItems: NavigationItem[] = [
         href: routes.portfolio,
     },
     {
-        title: 'Analytics'
+        title: 'Analytics',
+        href: routes.analytics,
     },
     {
         title: "Earn",
