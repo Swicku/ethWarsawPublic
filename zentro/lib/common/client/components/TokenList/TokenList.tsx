@@ -30,7 +30,7 @@ const TokenItem = ({token}: TokenItemProps) => {
     const [transactionStatus, setTransactionStatus] = useState<'idle' | 'pending' | 'success' | 'error'>('idle')
     const [statusMessage, setStatusMessage] = useState<string>('')
 
-    const address = userHasWallet(userContext) ? userContext.ethereum.address : null
+    const address = userHasWallet(userContext) ? userContext.ethereum.address : undefined
     const balance = useBalance({
         address,
         token: token.address as `0x${string}`,
@@ -90,10 +90,11 @@ const TokenItem = ({token}: TokenItemProps) => {
         <Card variant="elevated" size="default">
             <CardHeader className="relative">
                 {token.logo && (
-                    <div className="absolute top-4 right-4 w-8 h-8 rounded-full overflow-hidden bg-muted/50 flex items-center justify-center">
-                        <img 
-                            src={token.logo} 
-                            alt={token.name} 
+                    <div
+                        className="absolute top-4 right-4 w-8 h-8 rounded-full overflow-hidden bg-muted/50 flex items-center justify-center">
+                        <img
+                            src={token.logo}
+                            alt={token.name}
                             className="w-6 h-6 object-contain"
                         />
                     </div>
