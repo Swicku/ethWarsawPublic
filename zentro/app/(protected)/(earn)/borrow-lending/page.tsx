@@ -5,8 +5,10 @@ import { DataTable } from '@/components/ui/DataTable'
 import { useBorrowLendingData } from '@/lib/hooks/useBorrowLendingData'
 import { createBorrowLendingColumns } from './columns'
 import { PageHeader } from '@/lib/common/shared/components/PageHeader'
+import { useAutoConnect } from '@civic/auth-web3/wagmi'
 
 export default function BorrowLendingPage() {
+    useAutoConnect()
     const { data, isLoading, error } = useBorrowLendingData()
     const columns = React.useMemo(() => createBorrowLendingColumns(), [])
 
