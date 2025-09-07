@@ -7,7 +7,7 @@ export const useTokenBalances = () => {
     const userContext = useUser()
     const chainId = useChainId()
     
-    const address = userHasWallet(userContext) ? userContext.ethereum.address : null
+    const address = userHasWallet(userContext) ? userContext.ethereum.address : undefined
     const currentNetworkTokens = NETWORK_TOKENS[chainId as keyof typeof NETWORK_TOKENS] || []
 
     const token1Balance = useBalance({
