@@ -126,7 +126,6 @@ export function DataTable<TData, TValue>({
     )
 }
 
-// Helper component for sortable column headers
 export function SortableHeader<TData, TValue>({
     column,
     children,
