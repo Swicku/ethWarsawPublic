@@ -5,8 +5,9 @@ import Link from "next/link"
 import * as NavigationMenuPrimitive from "@radix-ui/react-navigation-menu"
 import * as Dialog from "@radix-ui/react-dialog"
 import {cva} from "class-variance-authority"
-import {ChevronDownIcon, Menu, X} from "lucide-react"
-import {UserButton} from "@civic/auth-web3/react"
+import {ChevronDownIcon, Menu, X, Wallet, Copy, Check, Loader2} from "lucide-react"
+import {UserButton, useUser} from "@civic/auth-web3/react"
+import {userHasWallet} from "@civic/auth-web3"
 import {NavigationVariantProps, navigationVariants} from "./Navigation.styles"
 import {cn} from "@/lib/common/shared/utils"
 import {ThemeToggle} from "@/lib/common/client/components";
@@ -15,6 +16,69 @@ import {Logo} from "@/components/ui/Logo";
 const navigationMenuTriggerStyle = cva(
     "group inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none disabled:opacity-50 data-[state=open]:hover:bg-accent data-[state=open]:text-accent-foreground data-[state=open]:focus:bg-accent data-[state=open]:bg-accent/50 focus-visible:ring-ring/50 outline-none transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1"
 )
+
+const truncateAddress = (address: string): string => {
+    return `${address.slice(0, 6)}...${address.slice(-4)}`
+}
+
+interface WalletDisplayProps {
+    address: string
+    className?: string
+    isLoading?: boolean
+    variant?: 'mobile' | 'desktop'
+}
+
+const WalletDisplay = ({ address, className, isLoading = false, variant = 'desktop' }: WalletDisplayProps) => {
+    const [copied, setCopied] = React.useState(false)
+    
+    const copyToClipboard = async () => {
+        try {
+            await navigator.clipboard.writeText(address)
+            setCopied(true)
+            setTimeout(() => setCopied(false), 2000)
+        } catch (err) {
+            console.error('Failed to copy address:', err)
+        }
+    }
+
+    if (isLoading) {
+        return (
+            <div className={cn(
+                "flex items-center gap-2 px-2 py-1 bg-muted/50 rounded-md",
+                className
+            )}>
+                <Wallet className="h-3 w-3 text-muted-foreground" />
+                <Loader2 className="h-3 w-3 animate-spin text-muted-foreground" />
+                <span className="font-mono text-xs text-muted-foreground">
+                    Loading...
+                </span>
+            </div>
+        )
+    }
+
+    return (
+        <button
+            onClick={copyToClipboard}
+            className={cn(
+                "flex items-center gap-2 px-2 py-1 bg-muted/50 rounded-md hover:bg-muted/70 transition-colors cursor-pointer group",
+                variant === 'desktop' && "hover:bg-muted/50 hover:text-muted-foreground",
+                className
+            )}
+            aria-label={`Wallet address: ${address}. Click to copy full address.`}
+            title="Click to copy full wallet address"
+        >
+            <Wallet className="h-3 w-3 text-muted-foreground" />
+            <span className="font-mono text-xs text-muted-foreground">
+                {truncateAddress(address)}
+            </span>
+            {copied ? (
+                <Check className="h-3 w-3 text-green-500" />
+            ) : (
+                <Copy className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
+            )}
+        </button>
+    )
+}
 
 function NavigationMenu({
                             className,
@@ -113,7 +177,7 @@ function NavigationMenuViewport({
     return (
         <div
             className={cn(
-                "absolute top-full left-0 isolate z-50 flex justify-center"
+                "absolute top-full left-1/2 -translate-x-1/2 isolate z-50 flex justify-center"
             )}
         >
             <NavigationMenuPrimitive.Viewport
@@ -159,6 +223,9 @@ export interface NavigationProps extends NavigationVariantProps {
 
 function MobileNavigation({items}: { items: NavigationItem[] }) {
     const [open, setOpen] = React.useState(false);
+    const userContext = useUser()
+    const walletAddress = userHasWallet(userContext) ? userContext.ethereum.address : null
+    const isUserLoading = !userContext || userContext.isLoading
 
     return (
         <div className="md:hidden">
@@ -235,6 +302,13 @@ function MobileNavigation({items}: { items: NavigationItem[] }) {
                             </nav>
 
                             <div className="flex items-center gap-4 pt-4 border-t">
+                                {(isUserLoading || walletAddress) && (
+                                    <WalletDisplay 
+                                        address={walletAddress || ''}
+                                        isLoading={isUserLoading && !walletAddress}
+                                        variant="mobile"
+                                    />
+                                )}
                                 <div className="flex items-center gap-2">
                                     <UserButton className="!p-1 !h-8 !w-8"/>
                                 </div>
@@ -258,6 +332,10 @@ export const Navigation = ({
                                viewport = true,
                                ...props
                            }: NavigationProps) => {
+    const userContext = useUser()
+    const walletAddress = userHasWallet(userContext) ? userContext.ethereum.address : null
+    const isUserLoading = !userContext || userContext.isLoading
+    
     return (
         <div className="w-full">
             <NavigationMenu
@@ -310,6 +388,17 @@ export const Navigation = ({
                 </NavigationMenuList>
 
                 <NavigationMenuList>
+                    {(isUserLoading || walletAddress) && (
+                        <NavigationMenuItem>
+                            <WalletDisplay 
+                                address={walletAddress || ''}
+                                isLoading={isUserLoading && !walletAddress}
+                                variant="desktop"
+                                className={cn(navigationMenuTriggerStyle(), "!cursor-pointer !hover:bg-muted/70")}
+                            />
+                        </NavigationMenuItem>
+                    )}
+                    
                     <NavigationMenuItem>
                         <div className={cn(navigationMenuTriggerStyle())}>
                             <UserButton className="!p-1 !h-8 !w-8"/>
