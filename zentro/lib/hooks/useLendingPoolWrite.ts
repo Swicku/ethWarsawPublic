@@ -1,6 +1,8 @@
 'use client'
 
-import { useWriteContract, useWaitForTransactionReceipt, useAccount, useChainId } from 'wagmi'
+import { useWriteContract, useWaitForTransactionReceipt, useChainId } from 'wagmi'
+import { useUser } from '@civic/auth-web3/react'
+import { userHasWallet } from '@civic/auth-web3'
 import { parseUnits } from 'viem'
 import LendingPoolABI from '@/ABI/contracts/Lending/LendingPool.sol/LendingPool.json'
 import { getLendingPoolAddress } from '@/lib/common/shared/constants/contracts'
@@ -8,7 +10,8 @@ import { getLendingPoolAddress } from '@/lib/common/shared/constants/contracts'
 const LENDING_POOL_ABI = LendingPoolABI.abi
 
 export const useLendingPoolWrite = () => {
-    const { address: userAddress } = useAccount()
+    const userContext = useUser()
+    const userAddress = userHasWallet(userContext) ? userContext.ethereum.address : null
     const chainId = useChainId()
     const { writeContract, data: hash, isPending: isWritePending, error: writeError } = useWriteContract()
 
