@@ -211,7 +211,7 @@ class GolemBaseService {
       const query = `userAddress="${userAddress}"`
       const entities = await this.roClient.queryEntities(query)
 
-      const transactions: TransactionData[] = entities
+      const allTransactions: TransactionData[] = entities
         .map(entity => {
           try {
             const data = new TextDecoder().decode(entity.storageValue)
@@ -222,9 +222,21 @@ class GolemBaseService {
           }
         })
         .filter((tx): tx is TransactionData => tx !== null)
+
+      const transactionMap = new Map<string, TransactionData>()
+      
+      allTransactions.forEach(tx => {
+        const existing = transactionMap.get(tx.id)
+        if (!existing || tx.timestamp > existing.timestamp) {
+          transactionMap.set(tx.id, tx)
+        }
+      })
+
+      const transactions = Array.from(transactionMap.values())
         .sort((a, b) => b.timestamp - a.timestamp)
         .slice(0, limit)
 
+      this.logger.info(`Retrieved ${transactions.length} unique transactions from ${allTransactions.length} total entities`)
       return transactions
     } catch (error) {
       this.logger.error('Error fetching user transactions:', error)
@@ -259,7 +271,7 @@ class GolemBaseService {
       const query = queryParts.length > 0 ? queryParts.join(' AND ') : '*'
       const entities = await this.roClient.queryEntities(query)
 
-      const transactions: TransactionData[] = entities
+      const allTransactions: TransactionData[] = entities
         .map(entity => {
           try {
             const data = new TextDecoder().decode(entity.storageValue)
@@ -270,10 +282,24 @@ class GolemBaseService {
           }
         })
         .filter((tx): tx is TransactionData => tx !== null)
+
+      const transactionMap = new Map<string, TransactionData>()
+      
+      allTransactions.forEach(tx => {
+        const existing = transactionMap.get(tx.id)
+        if (!existing || tx.timestamp > existing.timestamp) {
+          transactionMap.set(tx.id, tx)
+        }
+      })
+
+      const transactions = Array.from(transactionMap.values())
         .sort((a, b) => b.timestamp - a.timestamp)
 
       const limit = filters.limit || transactions.length
-      return transactions.slice(0, limit)
+      const result = transactions.slice(0, limit)
+
+      this.logger.info(`Retrieved ${result.length} unique transactions from ${allTransactions.length} total entities (filtered)`)
+      return result
     } catch (error) {
       this.logger.error('Error fetching transactions:', error)
       return []
