@@ -10,6 +10,7 @@ import {UserButton} from "@civic/auth-web3/react"
 import {NavigationVariantProps, navigationVariants} from "./Navigation.styles"
 import {cn} from "@/lib/common/shared/utils"
 import {ThemeToggle} from "@/lib/common/client/components";
+import {Logo} from "@/components/ui/Logo";
 
 const navigationMenuTriggerStyle = cva(
     "group inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none disabled:opacity-50 data-[state=open]:hover:bg-accent data-[state=open]:text-accent-foreground data-[state=open]:focus:bg-accent data-[state=open]:bg-accent/50 focus-visible:ring-ring/50 outline-none transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1"
@@ -264,6 +265,9 @@ export const Navigation = ({
                 className={cn(navigationVariants({variant, size, className}), 'hidden md:flex')}
                 {...props}
             >
+                <div className="flex items-center mr-6">
+                    <Logo width={120} height={36} />
+                </div>
                 <NavigationMenuList>
                     {items.map((item, index) => (
                         <NavigationMenuItem key={index}>
@@ -321,7 +325,8 @@ export const Navigation = ({
             </NavigationMenu>
 
             <div className="flex md:hidden items-center justify-between">
-                <div className="flex-1">
+                <div className="flex items-center ml-4 mt-2 md:ml-0 md:mt-0">
+                    <Logo width={100} height={30} />
                 </div>
                 <div className="flex items-center">
                     <MobileNavigation items={items}/>
