@@ -2,6 +2,7 @@
 
 import {Card, CardContent, CardDescription, CardHeader, CardTitle} from "@/components/ui/Card";
 import {PieChart} from "@/components/ui/PieChart";
+import {PortfolioLegend} from "@/components/ui/PortfolioLegend";
 import {TokenList} from "@/lib/common/client/components/TokenList";
 import {ChartConfig} from "@/components/ui/Chart";
 import {useAutoConnect} from "@civic/auth-web3/wagmi"
@@ -99,7 +100,7 @@ export default function PortfolioPage() {
     return (
         <div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <Card className="h-fit">
+                <Card className="h-full">
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2">
                             <span className="text-2xl">📊</span>
@@ -244,12 +245,26 @@ export default function PortfolioPage() {
                                 </p>
                             </div>
                         ) : (
-                            <PieChart
-                                data={chartData}
-                                config={chartConfig}
-                                size="default"
-                                showLegend={true}
-                            />
+                            <div className="flex flex-col lg:flex-row gap-6 items-center">
+                                <div className="flex-shrink-0">
+                                    <PieChart
+                                        data={chartData}
+                                        config={chartConfig}
+                                        size="default"
+                                        showLegend={false}
+                                    />
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                    <PortfolioLegend
+                                        data={chartData.map(item => ({
+                                            name: item.name,
+                                            value: item.value,
+                                            color: item.fill
+                                        }))}
+                                        totalValue={parseFloat(portfolioStats.totalValue)}
+                                    />
+                                </div>
+                            </div>
                         )}
                     </CardContent>
                 </Card>
