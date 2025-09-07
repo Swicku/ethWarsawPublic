@@ -1,10 +1,11 @@
 'use client'
 
 import { useReadContract, useReadContracts, useChainId } from 'wagmi'
+import { type Abi } from 'viem'
 import LendingPoolABI from '@/ABI/contracts/Lending/LendingPool.sol/LendingPool.json'
 import { getLendingPoolAddress } from '@/lib/common/shared/constants/contracts'
 
-const LENDING_POOL_ABI = LendingPoolABI.abi
+const LENDING_POOL_ABI = LendingPoolABI.abi as Abi
 
 export const useLendingPool = () => {
     const chainId = useChainId()
