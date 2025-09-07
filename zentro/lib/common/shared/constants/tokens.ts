@@ -3,49 +3,49 @@ import type { UseBalanceReturnType } from 'wagmi'
 export const NETWORK_TOKENS = {
     11155111: [
         {
-            address: '0x6626D39c537BebeB44392B3389e5a8ddFfC488BE' as const,
+            address: '0xE2Fe66d9AC1dFDd45861b47f4E971c031F234A30' as const,
             symbol: 'BNVDA',
             decimals: 18,
             name: 'NVIDIA'
         },
         {
-            address: '0xDFe183D76aA967078bcE60AD1f1f9BF887756678' as const,
+            address: '0xEaeD3bA1fe1CbCfeEaF7E8aF1fF6Ae17c2E11B21' as const,
             symbol: 'BTSLA',
             decimals: 18,
             name: 'Tesla'
         },
         {
-            address: '0xF3222a664D23f521063048843Db279a3C0c72d48' as const,
+            address: '0x23832A58eF9dB8D130961c18E3404dE12decF911' as const,
             symbol: 'BMSTR',
             decimals: 18,
             name: 'MicroStrategy'
         },
         {
-            address: '0x79956C943EA2117eA578817b8A0a6a662a52781e' as const,
+            address: '0x50a420DE278e722dC7029E35313B141F3BaD8102' as const,
             symbol: 'BCOIN',
             decimals: 18,
             name: 'Coinbase'
         },
         {
-            address: '0xDa61361C22ECc37336E09921920BC368e5bc1472' as const,
+            address: '0x889f033A69Cea97F9Acc4Ba453b115F64AAfd286' as const,
             symbol: 'BCSPX',
             decimals: 18,
             name: 'S&P 500'
         },
         {
-            address: '0x9c00941CCB1cdd057B7856220eb00e4C3820BB50' as const,
+            address: '0x9446f866dBa491465F6e1Ffafd3cBF3D0B8fB2C5' as const,
             symbol: 'BMSFT',
             decimals: 18,
             name: 'Microsoft'
         },
         {
-            address: '0x8426F7Cfc843f5Ffa3E25226Ee8899fddA1fcf7D' as const,
+            address: '0x4710B887E7AC03B324F86eDe56eB2FB32e4904Ca' as const,
             symbol: 'BGOOGL',
             decimals: 18,
             name: 'Google'
         },
         {
-            address: '0x31e161Ac5c2E6f7CbfffCeA716FF473129C21bbb' as const,
+            address: '0xBa7bA5d9B63250a95d9E1B3CED7A91563C1b26e0' as const,
             symbol: 'BGME',
             decimals: 18,
             name: 'GameStop'

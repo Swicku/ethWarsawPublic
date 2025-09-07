@@ -10,5 +10,5 @@ export default function PortfolioLayout({children}: PropsWithChildren) {
         return <div>You are not authenticated</div>
     }
 
-    return children;
+    return <div className="container mx-auto p-4">{children}</div>;
 }

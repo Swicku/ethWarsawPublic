@@ -4,7 +4,7 @@ import {useWriteContract, useWaitForTransactionReceipt} from 'wagmi'
 import TokenFaucetABI from '@/ABI/contracts/Token/TokenFaucet.sol/TokenFaucet.json'
 
 const TOKEN_FAUCET_ABI = TokenFaucetABI.abi
-const TOKEN_FAUCET_ADDRESS = '0x1a94202293296A00936BCc331919bf9700dDD491'
+const TOKEN_FAUCET_ADDRESS = '0x38CB95aD495EE5Cec6c9f55E3ec3e549F93ABACe'
 
 export const useTokenFaucet = () => {
     const {writeContract, data: hash, isPending, error} = useWriteContract()
