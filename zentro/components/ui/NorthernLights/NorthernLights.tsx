@@ -135,7 +135,7 @@ export const NorthernLights = forwardRef<HTMLDivElement, NorthernLightsProps>(
         const rendererRef = useRef<unknown>(null);
         const programRef = useRef<unknown>(null);
         const meshRef = useRef<unknown>(null);
-        const animationRef = useRef<number>();
+        const animationRef = useRef<number | null>(null);
 
         useEffect(() => {
             if (!canvasRef.current) return;
