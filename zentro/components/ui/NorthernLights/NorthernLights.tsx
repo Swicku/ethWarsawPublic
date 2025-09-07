@@ -1,7 +1,6 @@
 'use client';
 
 import React, {useEffect, useRef, forwardRef} from "react";
-// @ts-expect-error - ogl library doesn't have TypeScript definitions
 import {Renderer, Program, Mesh, Triangle} from "ogl";
 import {cn} from "@/lib/common/shared/utils";
 
