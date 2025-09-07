@@ -4,8 +4,10 @@ import { useWriteContract, useWaitForTransactionReceipt, useChainId } from 'wagm
 import { useUser } from '@civic/auth-web3/react'
 import { userHasWallet } from '@civic/auth-web3'
 import { parseUnits } from 'viem'
+import { useState, useEffect } from 'react'
 import LendingPoolABI from '@/ABI/contracts/Lending/LendingPool.sol/LendingPool.json'
 import { getLendingPoolAddress } from '@/lib/common/shared/constants/contracts'
+import { useGolemDBTransactionLogger } from './useGolemDBTransactionLogger'
 
 const LENDING_POOL_ABI = LendingPoolABI.abi
 
@@ -14,10 +16,39 @@ export const useLendingPoolWrite = () => {
     const userAddress = userHasWallet(userContext) ? userContext.ethereum.address : null
     const chainId = useChainId()
     const { writeContract, data: hash, isPending: isWritePending, error: writeError } = useWriteContract()
+    
+    const {
+        logTransaction, 
+        updateTransactionHash, 
+        updateTransactionStatus, 
+        markTransactionFailed 
+    } = useGolemDBTransactionLogger()
+    
+    const [currentTransactionId, setCurrentTransactionId] = useState<string | null>(null)
 
     const { isLoading: isConfirming, isSuccess, error: confirmError } = useWaitForTransactionReceipt({
         hash,
     })
+
+    useEffect(() => {
+        if (!currentTransactionId) return
+
+        if (hash && currentTransactionId) {
+            updateTransactionHash(currentTransactionId, hash)
+        }
+
+        if (isSuccess && currentTransactionId) {
+            updateTransactionStatus(currentTransactionId, 'confirmed')
+            setCurrentTransactionId(null)
+        }
+
+        if ((writeError || confirmError) && currentTransactionId) {
+            // Mark transaction as failed
+            const errorMessage = writeError?.message || confirmError?.message || 'Transaction failed'
+            markTransactionFailed(currentTransactionId, errorMessage)
+            setCurrentTransactionId(null) // Clear after failure
+        }
+    }, [currentTransactionId, hash, isSuccess, writeError, confirmError, updateTransactionHash, updateTransactionStatus, markTransactionFailed])
 
     const getLendingPoolAddressSafe = () => {
         try {
@@ -42,6 +73,18 @@ export const useLendingPoolWrite = () => {
         try {
             const amountWei = parseUnits(amount, decimals)
             
+            const transactionId = await logTransaction({
+                tokenAddress,
+                amount,
+                amountWei: amountWei.toString(),
+                transactionType: 'deposit',
+                lendingPoolAddress
+            })
+            
+            if (transactionId) {
+                setCurrentTransactionId(transactionId)
+            }
+            
             writeContract({
                 address: lendingPoolAddress as `0x${string}`,
                 abi: LENDING_POOL_ABI,
@@ -50,6 +93,10 @@ export const useLendingPoolWrite = () => {
             })
         } catch (err) {
             console.error('Failed to deposit:', err)
+            if (currentTransactionId) {
+                await markTransactionFailed(currentTransactionId, err instanceof Error ? err.message : 'Deposit failed')
+                setCurrentTransactionId(null)
+            }
             throw err
         }
     }
@@ -66,6 +113,18 @@ export const useLendingPoolWrite = () => {
         try {
             const amountWei = parseUnits(amount, decimals)
             
+            const transactionId = await logTransaction({
+                tokenAddress,
+                amount,
+                amountWei: amountWei.toString(),
+                transactionType: 'borrow',
+                lendingPoolAddress
+            })
+            
+            if (transactionId) {
+                setCurrentTransactionId(transactionId)
+            }
+            
             writeContract({
                 address: lendingPoolAddress as `0x${string}`,
                 abi: LENDING_POOL_ABI,
@@ -74,6 +133,10 @@ export const useLendingPoolWrite = () => {
             })
         } catch (err) {
             console.error('Failed to borrow:', err)
+            if (currentTransactionId) {
+                await markTransactionFailed(currentTransactionId, err instanceof Error ? err.message : 'Borrow failed')
+                setCurrentTransactionId(null)
+            }
             throw err
         }
     }
@@ -90,6 +153,18 @@ export const useLendingPoolWrite = () => {
         try {
             const amountWei = parseUnits(amount, decimals)
             
+            const transactionId = await logTransaction({
+                tokenAddress,
+                amount,
+                amountWei: amountWei.toString(),
+                transactionType: 'repay',
+                lendingPoolAddress
+            })
+            
+            if (transactionId) {
+                setCurrentTransactionId(transactionId)
+            }
+            
             writeContract({
                 address: lendingPoolAddress as `0x${string}`,
                 abi: LENDING_POOL_ABI,
@@ -98,6 +173,10 @@ export const useLendingPoolWrite = () => {
             })
         } catch (err) {
             console.error('Failed to repay:', err)
+            if (currentTransactionId) {
+                await markTransactionFailed(currentTransactionId, err instanceof Error ? err.message : 'Repay failed')
+                setCurrentTransactionId(null)
+            }
             throw err
         }
     }
@@ -114,6 +193,18 @@ export const useLendingPoolWrite = () => {
         try {
             const amountWei = parseUnits(amount, decimals)
             
+            const transactionId = await logTransaction({
+                tokenAddress,
+                amount,
+                amountWei: amountWei.toString(),
+                transactionType: 'withdraw',
+                lendingPoolAddress
+            })
+            
+            if (transactionId) {
+                setCurrentTransactionId(transactionId)
+            }
+            
             writeContract({
                 address: lendingPoolAddress as `0x${string}`,
                 abi: LENDING_POOL_ABI,
@@ -122,6 +213,10 @@ export const useLendingPoolWrite = () => {
             })
         } catch (err) {
             console.error('Failed to withdraw:', err)
+            if (currentTransactionId) {
+                await markTransactionFailed(currentTransactionId, err instanceof Error ? err.message : 'Withdraw failed')
+                setCurrentTransactionId(null)
+            }
             throw err
         }
     }
