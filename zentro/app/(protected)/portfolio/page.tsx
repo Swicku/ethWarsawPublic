@@ -98,8 +98,7 @@ export default function PortfolioPage() {
 
     return (
         <div>
-            {/* Two-column grid layout */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-6xl mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <Card className="h-fit">
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2">
