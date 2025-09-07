@@ -15,7 +15,7 @@ export interface BusinessToken$Type {
   readonly deployedLinkReferences: {};
   readonly immutableReferences: {};
   readonly inputSourceName: "project/contracts/Token/BusinessToken.sol";
-  readonly buildInfoId: "solc-0_8_25-a0147e467666007fff2a0e6c82ff684c24a5bbfc";
+  readonly buildInfoId: "solc-0_8_25-dfcfb0cd074ea438694584d543e079e63ae776a0";
 };
 
 import "hardhat/types/artifacts";
